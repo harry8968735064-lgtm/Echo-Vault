@@ -1,0 +1,2136 @@
+--- PAGE 1 ---
+Received 21 June 2025, accepted 28 July 2025, date of publication 5 August 2025, date of current version 15 August 2025.
+Digital Object Identifier 10.1 109/ACCESS.2025.3596060
+AI Driven Fraud Detection Models in Financial
+Networks: A Comprehensive Systematic Review
+NUSRAT JAHAN SARNA, FARZANA AHMED RITHEN, UMME SALMA JUI ,
+SAYMA BELAL, AL AMIN, TASNIM KABIR OISHEE,
+AND A. K. M. MUZAHIDUL ISLAM , (Senior Member, IEEE)
+Department of Computer Science and Engineering, United International University, Dhaka 1212, Bangladesh
+Corresponding authors: A. K. M. Muzahidul Islam (muzahid@cse.uiu.ac.bd) and Farzana Ahmed Rithen
+(frithen2410051@mscse.uiu.ac.bd)
+This work was supported by the Institute for Advanced Research Publication Grant of United International University under Grant
+IAR-2025-Pub-051.
+ABSTRACT Rapid advancements in digital innovation and globalization has signiﬁcantly increased the
+complexity ofﬁnancial networks, making them more vulnerable to fraud. Traditional fraud detection
+methods struggle to keep pace with evolving fraudulent strategies, contributing to an estimated global
+ﬁnancial loss of $ 5 trillion. In response, this review paper explores the role of artiﬁcial intelligence
+(AI) inﬁnancial fraud detection, highlighting machine learning (ML), deep learning (DL), and hybrid
+models as transformative solutions. By analyzing vast datasets, AI can uncover hidden fraud patterns and
+dynamically adapt to emerging threats. Techniques such as supervised and unsupervised learning, along with
+advanced approaches like Graph Neural Networks (GNNs), have proven particularly effective in detecting
+various types ofﬁnancial fraud, including payment fraud, identity theft, and money laundering. This paper
+presents a comprehensive taxonomy of AI-driven fraud detection methodologies, synthesizing insights
+from a substantial number of research papers. It systematically categorizes fraud detection techniques
+based on their application in different types of fraud, providing a structured framework to understand their
+effectiveness. In addition, it examines the role of cloud computing, edge AI, and distributed systems in
+enabling real-time transaction monitoring and fraud detection. Although AI signiﬁcantly improves detection
+accuracy, reduces operational costs, and strengthens regulatory compliance, challenges such as model
+explainability, data privacy concerns, algorithmic bias, and the dynamic nature of fraud remain critical
+barriers to widespread adoption. Our review highlights the need for collaborative efforts amongﬁnancial
+institutions, regulators, and technology providers to address these challenges. Future research should focus
+on improving the transparency of the AI model, integrating AI with blockchain for secure data sharing,
+and leveraging federated learning to enhance fraud detection capabilities. By addressing these challenges,
+AI can play a pivotal role in securingﬁnancial systems, minimizing fraud risks, and fostering cross-industry
+collaboration for more resilient fraud detection frameworks.
+INDEX TERMS Fraud detection, AI models,ﬁnancial networks, anomaly detection,ﬁnancial fraud.
+I. INTRODUCTION
+Financial networks are complex and interconnected systems
+that enable the exchange of monetary value,ﬁnancial
+instruments, and data among global institutions. These
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Wei Wei.
+networks include banks, payment gateways, stock exchanges,
+and decentralizedﬁnance systems, forming the backbone
+of the global economy by enabling transactions, trade, and
+investments [1]. With the rapid rise of digital payments and
+blockchain technologies, the scope ofﬁnancial networks has
+expanded, driving innovation and increasing transaction efﬁ-
+ciency. However, this evolution has also made these networks
+141204
+
+2025 The Authors. This work is licensed under a Creative Commons Attribution 4.0 License.
+For more information, see https://creativecommons.org/licenses/by/4.0/ VOLUME 13, 2025
+--- PAGE 2 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+vulnerable to fraudulent activities, which require advanced
+mechanisms of protection and trust [2]. Fraud inﬁnancial
+networks encompasses a wide range of deceptive practices
+such as identity theft, money laundering, and payment
+fraud, exploiting vulnerabilities for monetary gain [3]. The
+global impact of such fraud is staggering, with an estimated
+$5 trillion lost annually [116]. Traditional fraud detection
+methods, like rule-based systems, often fail to keep pace with
+the growing sophistication of fraudulent schemes, leading to
+challenges such as false positives, inefﬁciency, and difﬁculty
+in real-time detection [4]. Artiﬁcial Intelligence (AI) offers
+transformative capabilities to address these issues, leveraging
+its ability to analyze massive datasets, detect hidden patterns,
+and adapt to emerging fraud tactics [5].
+Techniques such as supervised learning for fraud clas-
+siﬁcation and unsupervised learning for anomaly detection
+have proven to be particularly effective in combating
+ﬁnancial fraud, offering the ability to detect both known
+and novel fraudulent patterns. While unsupervised tech-
+niques are excellent at identifying anomalies in unlabeled
+datasets—often uncovering previously unknown fraudulent
+behaviors—supervised models, trained on historical labeled
+data, can reliably distinguish between authentic and fraud-
+ulent transactions. Additionally, the area has undergone
+signiﬁcant evolution thanks to advances such as graph
+neural networks (GNNs), which enable the analysis of large,
+interrelated transactional data and reveal hidden relationships
+and cooperative fraud schemes that older models might over-
+look. In addition to being extremely accurate and scalable,
+these AI-powered systems can handle enormous amounts
+ofﬁnancial transactions in real-time, which is essential
+for early detection and prevention. As a result, operating
+expenses and false positives are signiﬁcantly decreased,
+improving user experience and efﬁciency. AI is still a crucial
+technology for enhancing fraud detection capabilities and
+preserving the integrity ofﬁnancial systems, despite several
+obstacles, such as poor data quality, difﬁcult-to-understand
+sophisticated models, and ethical issues, including bias and
+transparency [5]. The increasing interest in using AI for
+fraud detection is driven by the urgent need to ensure
+the dependability and credibility ofﬁnancial networks,
+particularly in light of the swift digital transition. The threat to
+people, companies, and entire economies is serious, as global
+ﬁnancial fraud losses are projected to be in the trillions
+of dollars each year [4]. Adopting cutting-edge AI-driven
+solutions are crucial to staying ahead of these risks, as tra-
+ditional methods like rule-based systems and manual audits
+have proven inadequate against today’s constantly changing,
+technologically complex fraud techniques [3]. The dynamic
+nature ofﬁnancial transactions driven by decentralized
+ﬁnance, mobile payments, and Internet banking requires real-
+time,ﬂexible solutions. AI’s capacity to evaluate enormous
+amounts of data, spot minute trends, and quickly and
+accurately forecast fraud is making it a game-changer. The
+objectives of this effort are to improve fraud detection, lower
+ﬁnancial losses, improve regulatory compliance, and restore
+consumer conﬁdence in digitalﬁnancial services. In the end,
+it tackles the increasing demand for intelligent, scalable,
+and dependable technologies to protect the globalﬁnancial
+system. Although the focus of this study is on AI methods
+forﬁnancial fraud detection, new issues, including model
+security, ownership veriﬁcation, and intellectual property
+protection, particularly in federated learning and edge AI
+contexts, have also drawn attention recently [117], [118],
+[119], [120], [121], [122]. Figure 1 shows an overview of the
+AI-driven fraud detection system.
+The purpose of this paper is to provide a comprehensive
+analysis of the current state of Artiﬁcial Intelligence (AI)
+in fraud detection withinﬁnancial networks, highlighting
+its transformative impact, challenges, and future potential.
+By synthesizing existing research and practical applications,
+the review aims to explore how AI techniques, such as
+machine learning, deep learning, and natural language pro-
+cessing, are being leveraged to detect and prevent fraudulent
+activities in real-time. The main contributions of this paper
+are summarized in the following.
+• We have proposed a comprehensive framework that
+organizes and synthesizes various techniques and
+approaches employed in fraud detection withinﬁnancial
+networks.
+• We have provided an in-depth analysis of AI models
+and algorithms, including machine learning and deep
+learning, that are widely used in fraud detection systems
+to effectively identify and mitigate fraudulent activities.
+• We have systematically categorized fraud detection
+methodologies based on their application to different
+types ofﬁnancial fraud, such as credit card fraud, money
+laundering, and insider trading, providing insight into
+their speciﬁc use cases and effectiveness.
+• In addition, we have examined strategies for managing
+large volumes ofﬁnancial transactions, highlighting
+the role of cloud computing, edge AI, and distributed
+systems in enabling real-time data processing and
+detection.
+• We have studied a total of 121 research papers and
+summarized them. As a result, from a single paper, you
+can gain the collective knowledge of these 121 papers.
+• Finally, we have identiﬁed critical research challenges,
+including the need to improve model accuracy, maintain
+data privacy, and address the constantly evolving nature
+of fraud, which needs to be resolved to achieve
+widespread adoption and scalability of AI-driven fraud
+detection systems.
+The structure of the paper, shown in Figure 2, methodically
+introduces the investigation of AI for the detection of
+ﬁnancial network fraud. Section II (Related Works) reviews
+the existing literature, summarizing signiﬁcant developments
+and highlighting gaps in the application of AI techniques
+for fraud detection. Section III (Methodology) outlines the
+framework and methods used in this study, including the
+criteria for choosing and evaluating 121 research articles,
+as well as the classiﬁcation of AI techniques. Section IV
+VOLUME 13, 2025 141205
+--- PAGE 3 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+FIGURE 1. System Overview of AI-Driven Fraud Detection.
+FIGURE 2. Organization of our review.
+(Taxonomy) outlines the various steps and sub-steps involved
+in the work. In Section V (Detailed Taxonomy), we extract
+the components and provide their results, along with the
+related papers. In Section VI (Industrial Applications of AI
+in Financial Fraud Detection), we mention some research
+articles and articles based on this. In Section VII (ISO
+Standards in Fraud Detection), we mention some ISO
+standards forﬁnancial fraud detection that can help us detect
+fraud ethically. Section VIII (Open Issues and Challenges)
+offers insights into areas requiring further investigation,
+highlighting unresolved issues. The main contributions of the
+study are summarized in Section IX (Conclusion and Future
+Work), which also proposes avenues for enhancing AI-driven
+fraud detection systems.
+II. RELATED WORKS
+Fraud detection is an important problem inﬁnancial net-
+works, especially as they become more complex and difﬁcult
+TABLE 1. Comparison among review papers.
+to protect against. Artiﬁcial Intelligence (AI) has become
+one of the most effective means in theﬁght againstﬁnancial
+fraud. This section aims to discuss the shift from earlier
+conventional methods to new-age AI methods including
+big data, blockchain, Machine learning, and Deep learning
+techniques. First, we compared our review paper with existing
+review papers. For this comparison, we mainly considered the
+Q1 and Q2 journal papers.
+Compared to the existing literature, our suggested review
+takes a more comprehensive and integrated approach to
+the use of AI technology inﬁnancial fraud detection.
+In Table 1, a comparison table is presented that identiﬁes
+gaps and limitations in recent research ( [11], [25], [26],
+[28], [29], [63], [67], [69], [72], [73], [78], [82], [114],
+[115]), particularly in their failure to simultaneously focus
+on essential areas such as anomaly identiﬁcation, fraud
+141206 VOLUME 13, 2025
+--- PAGE 4 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+detection, and real-time analysis. For example, while most
+of the evaluated publications use Artiﬁcial Intelligence (AI),
+Machine Learning (ML), Deep Learning (DL), Big Data
+(BD), and Data Mining (DM) approaches, many do not
+address the real-time analysis required for successful fraud
+detection in dynamicﬁnancial networks.
+In article [114], the authors described different AI models
+starting with Random Forests along with Convolutional
+Neural Networks and LSTM networks with evaluations of
+their detection capabilities of fraudulent transactions.
+Traditional and innovative credit card fraud prevention
+techniques are analyzed in [115], where it is found that
+the equation-based and rule-based models struggled with
+dynamic fraud patterns, while the agent-based models
+effectively adapted to evolving fraud.
+Common machine learning algorithms in banking include
+random forests, decision trees, and support vector machines.
+The study also highlighted banking applications and ethical
+challenges such as data privacy concerns and AI biases in
+ﬁnancial decisions [69].
+In [73], researchers investigated the ways artiﬁcial intelli-
+gence (AI) improves cybersecurity inﬁnancial transactions.
+The paper examined the role of artiﬁcial intelligence through
+automated techniques that protect against cyber threats and
+fraudulent activities, as well as automate security measures.
+In [67], the study addressed data gathering issues and
+the importance of effective data preprocessing for improved
+detection performance.
+Article [78] explores machine learning approaches, class
+imbalance issues, and feature engineering in fraud detection.
+It categorizes fraud detection constraints into data-related,
+security-related, and implementation issues, highlighting
+challenges like class imbalance, data scarcity, data drift, and
+overlapping data.
+Theﬁndings in [82] provide a detailed review of the
+performance indicators and effectiveness of several algo-
+rithms in identifying credit card fraud. Many examined
+studies identiﬁed the lack of different datasets as a signiﬁcant
+restriction that affects the quality and effectiveness of
+research output.
+Better strategic decisions are made possible by the study’s
+suggested service architecture, which links industry and
+research. The results indicate that AI increases marketing
+segmentation and customer service for basic tasks [63].
+According to the study, credit card fraud is the most
+investigated kind, with the most recent research peaking in
+2016. The two ML algorithms that are used most frequently
+are SVM and ANN [72].
+In [25], researchers highlight SNA and graph-based
+techniques for improved fraud identiﬁcation and propose the
+use of deep learning with preprocessing and contextual data
+to improveﬁnancial cybercrime detection.
+The authors in [26] discuss numerous big data applications
+forﬁnancial risk management, such as credit risk assessment,
+liquidity risk assessment, and fraud detection. However, rely-
+ing on complex algorithms may require large computational
+resources and experience, which might be prohibitive for
+someﬁnancial organizations.
+According to the review, DL techniques, in particular graph
+models, CNNs, and autoencoders, are quite successful in
+detecting fraud. However, one of the biggest problems with
+AI-based anti-money laundering systems is still their lack of
+interpretability and transparency [11].
+The most popular method, according to the analysis,
+was SVM (23%), followed by Random Forest and Naïve
+Bayes (15%). Credit card and insurance fraud are the main
+objectives of data mining for the detection ofﬁnancial fraud
+(81.33%). Although hybrid models increase accuracy and
+decrease false positives, inconsistent datasets and assessment
+criteria continue to be a problem [28].
+This study examines graph-based anomaly detection
+(GBAD) for fraud detection, emphasizing how well it
+models intricate relationships in networks such as insurance
+and banking. It offers a framework for comprehending
+GBAD applications and examines trends, problems, and
+solutions [29].
+In this paper, we offer a detailed understanding of
+cutting-edge technology by combining fraud detection,
+anomaly detection, and real-time analysis in a novel way.
+It emphasizes real-time fraud prevention and anomaly
+detection while focusing on real-world applications, recent
+research from 2020 to 2025, and developing trends.
+In addition to the high-quality Q1 and Q2 publications,
+we analyzed other studies that, although not of the same
+quality, still provide useful insights. For example, According
+to one of the studies published, it is possible to signiﬁcantly
+improve fraud detection systems by using AI, data mining,
+and geolocation as complementary factors [110]. Another
+analysis found that supervised learning approaches, such as
+Random Forest and neural networks, are especially good at
+detecting fraudulent credit card transactions [27]. A thorough
+review found that supervised learning models are dominant
+in AI-driven fraud detection in the banking industry. Of the
+112 publications analyzed, 45 focused on approaches such
+as decision trees, support vector machines, and neural
+networks [54].
+III. METHODOLOGY
+A. SEARCH STRATEGY
+(a) Utilized Databases: To ensure a thorough coverage of
+related research, the literature for this study was compiled
+methodically from reliable academic databases. An impor-
+tant resource for researching developments in machine
+learning, artiﬁcial intelligence, and their uses inﬁnancial
+systems, particularly AI-driven fraud detection, is IEEE
+Xplore, which is well known for its large collection of
+academic publications. In the same way, Springer made
+excellent peer-reviewed articles and conference proceedings
+accessible, providing important information on AI-based
+fraud detection techniques. The retrieval of publications on
+machine learning, deep learning, and hybrid models, all
+VOLUME 13, 2025 141207
+--- PAGE 5 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+FIGURE 3. Proportion of Studies.
+crucial for comprehending complex fraud detection methods,
+was made possible using Elsevier’s ScienceDirect platform.
+Furthermore, Google Scholar was used toﬁnd papers from a
+variety of publications and conferences outside the control
+of certain publishers, thereby expanding the scope of the
+literature study. We reviewed research papers from major
+publishers such as IEEE, Elsevier, Springer, MDPI, Taylor
+and Francis, ACM, Wiley/Sage, and various other local and
+emerging journals. Here, we present a pie chart in Figure 3
+showing the proportion of studies.
+(b) Keywords: The search strings are designed to capture
+various methodologies, types of fraud, and applications of AI
+in fraud detection. Keywords and phrases included:
+• ‘‘AI for fraud detection and prevention’’
+• ‘‘Fraud detection inﬁnancial transactions using AI’’
+• ‘‘Supervised and Unsupervised learning for fraud detec-
+tion’’
+• ‘‘Fraud detection review paper’’
+• ‘‘User behavior usages for fraud detection review
+paper’’
+• ‘‘Aboutﬁnancial networks’’
+• ‘‘AI techniques for detecting transaction fraud’’
+In Figure 4, we present a graphical view of the proportions
+of keywords.
+(c) Additional Considerations: Studies with experimental
+validation and real-world applications inﬁnancial fraud
+detection were included in the search to increase relevance.
+The search results are reﬁned using boolean operators
+such as AND, OR, and NOT. For example: (‘‘artiﬁcial
+intelligence’’ OR ‘‘AI’’) AND (‘‘ﬁnancial transactions’’
+OR ‘‘fraud detection’’) (‘‘deep learning’’ OR ‘‘machine
+learning’’) AND (‘‘payment fraud’’ OR ‘‘insurance fraud’’).
+(d) Including the Time Range: Figure 5’s horizontal bar
+chart illustrates a consistent increase in research on AI-driven
+ﬁnancial network fraud detection between 2010 and 2025.
+Although there were few publications between 2010 and
+2015, suggesting that the topic was still in its infancy,
+interest began to rise rapidly in 2016 and peaked in 2024.
+This pattern illustrates how sophisticated fraud prevention is
+becoming more and more necessary asﬁnancial risks change.
+Future efforts will probably concentrate on AI-powered fraud
+FIGURE 4. Proportions of Keywords.
+FIGURE 5. Time frame of related works.
+detection for safer transactions, as the growth underscores
+AI’s critical role in boosting security, trust, and resilience in
+contemporaryﬁnancial systems.
+B. DISTRIBUTION OF EXAMINED PAPERS BY RESEARCH
+METHOD
+We have collected some related articles to better analyze the
+concept, and by doing this we found different types of articles.
+The pie chart in Figure 6 shows the number of research
+methods found in this work. The fundamental importance of
+summarizing and synthesizing previous work to identify gaps
+and suggest future directions in fraud detection research is
+demonstrated by the fact that 35.8% of the assessed studies
+used a literature review strategy. These designed experiments
+made up 24.5% of the total effort, which shows practical
+conﬁrmation in the modeling of AI for the detection of fraud
+activity acrossﬁnancial networks. Much attention has already
+been paid to the use of quantitative analysis approaches,
+which are 15.1% as shown in the publications used in the
+research study to support the researchﬁndings. On the other
+hand, theoretical or conceptual approaches, which concen-
+trated on creating frameworks or algorithms without many
+real-world applications, made up 13.2% ˙Although qualitative
+research represented 3. 8%, and often analyzed cases or
+141208 VOLUME 13, 2025
+--- PAGE 6 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+FIGURE 6. Distribution (%) of Research Methods.
+interviews to study anti-fraud implementations, simulation
+/ modeling (4. 7%) reconstructed theﬁnancial network for
+fraud prediction, although less often than other approaches.
+A mixed methods technique, which combines qualitative and
+quantitative studies to generate more comprehensive insights,
+was used in just 1.9% of the articles.
+This distribution shows that most of the research in this
+ﬁeld is concerned with evaluating existing knowledge and
+validating AI models by means of experimental frameworks.
+Despite this, there is a considerable deﬁciency in the
+application of mixed-methods research that might aid in
+offering important insights into technical and operational
+aspects of AI-based fraud detection. In addition, even though
+theoretical work is valuable, focusing more on simulation
+and real-world case studies might serve well to enhance
+the use of theﬁeld. Finally, this conclusion states that the
+transformation of AI research in fraud detection depends
+on enhanced collaboration among the different disciplines
+to effectively transpose theory into practice inﬁnancial
+networks.
+C. QUALITY ASSESSMENT
+(a) Relevance to the Topic: Each study is assessed for
+its direct relevance to AI-basedﬁnancial fraud detection,
+ensuring that it addressed at least one fraud type (e.g.,
+payment fraud, identity fraud) and employed AI techniques
+like ML, DL, or Hybrid Models. Priority is given to studies
+focusing onﬁnancial transactions, fraud detection systems,
+or technologies with practical applications.
+(b) Novelty of AI Techniques: Higher ratings are given to
+studies that suggested innovative approaches, such as hybrid
+models, graph neural networks, or reinforcement learning
+strategies. Papers that demonstrated the model’sﬂexibility in
+responding to changing fraud trends or new threats were given
+precedence. In addition, companies that used Explainable
+AI (XAI) methods to improve transparency and guarantee
+regulatory compliance were given preference.
+(c) Practical Applicability: The scalability of the studies in
+managing massive amounts of real-timeﬁnancial transaction
+data was evaluated. Models that are evaluated in real-world
+FIGURE 7. PRISMA Flow Diagram.
+situations or address real-world issues, such as computational
+cost and system integration are preferred.
+D. SCREENING PROCESS
+The systematic review procedure of the paper is depicted
+in the PRISMA [108] ﬂow diagram of Figure 7. Finding
+1,744 records from databases and an additional 14 records
+from other sources is theﬁrst step. A total of 883 records
+were reviewed after 875 duplicates were eliminated. Of these,
+610 reports were not retrieved. In total, 273 reports are
+evaluated for eligibility; those that did not use AI (50) or
+fraud detection (82) were excluded. Ultimately, the review
+comprised 141 studies.
+This is the PRISMAﬂow diagram, which outlines each
+step of the paperﬁltering process.
+E. SELECTION CRITERIA
+Criteria for Inclusion
+Studies are chosen for review based on the following
+criteria:
+• Concentrate on AI/ML Methods: Research that detects
+fraud inﬁnancial networks using artiﬁcial intelligence
+(AI) or machine learning (ML) techniques, such as
+supervised learning, unsupervised learning, deep learn-
+ing, hybrid models, and reinforcement learning.
+• Pertinence to the Identiﬁcation of Financial Fraud:
+Articles that discuss particular forms ofﬁnancial fraud,
+such as securities and trading fraud, insurance and
+claims fraud, transaction fraud, identity fraud, and
+payment fraud, among others.
+• Type of Publication: Articles with conﬁrmed scientiﬁc
+contributions that have been published in peer-reviewed
+journals, high-impact conference proceedings, or reli-
+able internet sources.
+• V alidation through experimentation: Research demon-
+strating experimentally how well AI/ML methods iden-
+tify fraud using performance indicators (e.g., accuracy,
+precision, recall, F1-score).
+VOLUME 13, 2025 141209
+--- PAGE 7 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+• Timeframe: To ensure that the latest developments in
+AI-based fraud detection are included, studies published
+between 2019 and 2024 are included.
+• Language: English-language papers are designed for
+readability and analytical consistency.
+Exclusion Criteria
+To remove studies from the review, the following standards
+are used:
+• Topics Unrelated to Financial Fraud: Research on fraud
+in unrelatedﬁelds (such as academic plagiarism or
+healthcare) unless it includes transferable AI techniques
+that may be used to combatﬁnancial fraud.
+• Absence of AI Integration: Articles focusing on fraud
+detection or prevention techniques that do not integrate
+AI or ML.
+• Absence of Experimental Support: Studies that only use
+theoretical models with no real-world applications or
+that do not offer enough experimental validation.
+F. CATEGORIZATION FRAMEWORK
+(a) Fraud Types: The reviewed studies encompass various
+types ofﬁnancial fraud, categorized based on their focus
+areas. Payment fraud is a prominent concern, involving
+fraudulent activities such as credit or debit card misuse,
+online payment scams, and QR code fraud. Identity fraud,
+another critical area, deals with the unauthorized use of
+personal information to carry out transactions or identity
+theft. Transaction fraud highlights anomalies inﬁnancial
+activities, including unauthorized withdrawals or fund trans-
+fers. Cryptocurrency fraud, emerging as a modern challenge,
+involves deceptive schemes on blockchain platforms, such as
+Ponzi schemes and fraudulent initial coin offerings (ICOs).
+In addition, money laundering, which focuses on disguising
+the origins of illegally obtained funds by passing them
+through legitimate channels, represents a signiﬁcant threat
+within theﬁnancial ecosystem.
+(b) Methods (AI Methodologies): The reviewed studies are
+classiﬁed according to the AI methodologies they utilized,
+revealing a range of innovative techniques for the detection
+ofﬁnancial fraud. Machine Learning (ML) approaches
+included supervised learning methods such as Logistic
+Regression, Decision Trees, Random Forests, and Support
+V ector Machines (SVM), alongside unsupervised learning
+techniques like K-Means clustering and anomaly detection
+methods such as Isolation Forest and DBSCAN. Deep Learn-
+ing (DL) methodologies demonstrated signiﬁcant promise,
+with Convolutional Neural Networks (CNNs) employed for
+detecting fraud patterns in image or spatial data, such as
+QR code authentication, and Recurrent Neural Networks
+(RNNs) or Long Short-Term Memory (LSTM) applied
+to sequential transaction analysis. Graph Neural Networks
+(GNNs) are speciﬁcally used for exploring relationships
+in networked data, including fraud rings and transaction
+graphs. Hybrid models, such as stacking approaches that
+combine ML and DL algorithms, and ensemble methods like
+bagging (e.g., Random Forest) and boosting (e.g., Gradient
+FIGURE 8. Usages tools.
+Boosting Machines), aimed at improving prediction accuracy.
+In addition, Reinforcement Learning (RL) facilitated adaptive
+fraud detection systems that dynamically learn optimal
+strategies to uncover fraudulent activities.
+G. TOOLS AND SOFTWARE
+Python is used in the fraud detection system due to its
+robust libraries and frameworks. Pandas and NumPy are
+used for data analysis and manipulation, while Scikit-learn,
+TensorFlow, and PyTorch manage machine learning and
+deep learning tasks. Patterns are shown using programs like
+Matplotlib and Seaborn and anomaly identiﬁcation is carried
+out with the use of autoencoders and isolation forests. When
+combined, these tools guarantee the effectiveness, scalability,
+and efﬁciency of the system in identifying fraud. Figure 8
+shows the ratio of tools used.
+Diverse tools are used for different tasks. Both LaTeX
+and Microsoft Word are frequently used to create documents.
+Languages such as Python and R are used for data analysis,
+while reference management programs such as Mendeley and
+Zotero aid in citation organization.
+H. DATA EXTRACTION
+Several fraud detection techniques, such as supervised
+learning, unsupervised learning, and hybrid approaches
+are the focus of the data extraction from the chosen
+research. Random Forests, Gradient Boosting, Autoencoders,
+Neural Networks, and anomaly detection techniques such as
+Isolation Forests were among the AI techniques frequently
+employed. The efﬁciency of the model is assessed using
+performance metrics such as accuracy, precision, recall, and
+F1-score, with a focus on reducing false positives and false
+negatives.
+IV. TAXONOMY
+In Figure 9, the taxonomy of AI for fraud detection in
+ﬁnancial networks provides a comprehensive overview of
+how AI techniques are employed inﬁnancial fraud detection
+by categorizing the various components involved in the
+process. At the core of the taxonomy are the types of
+ﬁnancial fraud, which include payment fraud, identity fraud,
+transaction fraud, insurance and claims fraud, securities
+141210 VOLUME 13, 2025
+--- PAGE 8 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+FIGURE 9. Taxonomy of AI for fraud detection in financial networks.
+and trading fraud, money laundering, and fake invoicing.
+These types of fraud are associated with speciﬁc methods,
+such as cryptocurrency scams, credit or debit card fraud,
+synthetic identity creation, and account takeovers, which
+are common challenges in modernﬁnancial systems. Each
+type of fraud exposes unique vulnerabilities that require
+specialized approaches for effective detection.
+The AI techniques used for fraud detection are divided
+into Machine Learning (ML), Deep Learning (DL), and
+Reinforcement Learning (RL). ML encompasses supervised
+learning, where labeled data is used to differentiate fraudulent
+and legitimate transactions, and unsupervised learning, which
+identiﬁes anomalies without predeﬁned labels, making it
+suitable for detecting novel fraud patterns. DL techniques
+such as Convolutional Neural Networks (CNN), Graph
+Neural Networks (GNN), and Recurrent Neural Networks
+(RNN) are applied to process complex data structures,
+recognize relationships, and analyze sequential patterns in
+transactional data. Reinforcement Learning further extends
+fraud detection through model-based approaches that sim-
+ulate scenarios, such as claims in insurance fraud, and
+model-free techniques suitable for real-time applications like
+online payment monitoring.
+The taxonomy also incorporates Financial Network Com-
+ponents, such as banks, payment processors, credit unions,
+and cryptocurrency platforms, which are key stakeholders in
+the fraud detection ecosystem. These components underline
+the importance of customized solutions for speciﬁc entities
+within theﬁnancial network. To assess the effectiveness of
+these AI systems, Fraud Detection Metrics such as precision,
+recall, accuracy, and false positive rates are used. These
+metrics ensure the robustness of fraud detection models by
+evaluating their ability to accurately and efﬁciently identify
+fraudulent activities while minimizing errors.
+The framework also outlines various fraud detection
+approaches, including anomaly detection, rule-based sys-
+tems, social network analysis, and graph-based techniques.
+These approaches leverage statistical models, density-based
+methods, and network analytics to identify fraud patterns
+and connections withinﬁnancial transactions. In addition,
+the taxonomy addresses Legal and Ethical Considerations,
+highlighting critical issues such as data privacy, bias in AI
+models, regulatory compliance, and accountability. These
+considerations emphasize the need for an ethical and
+transparent implementation of fraud detection systems to
+maintain trust and fairness in theﬁnancial industry. This
+structured framework provides a holistic understanding of
+the integration of AI inﬁnancial fraud detection, balancing
+technological innovation with practical and ethical responsi-
+bilities.
+V. DETAILED TAXONOMY
+In this section, we elaborate the components of taxonomy.
+A. TYPES OF FINANCIAL FRAUD
+This section describes theﬁrst key element of the taxonomy,
+which is the types ofﬁnancial fraud. There exist several types
+VOLUME 13, 2025 141211
+--- PAGE 9 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+ofﬁnancial fraud that AI-based methods seek to identify and
+are categorized in this area of taxonomy.
+1) PAYMENT FRAUD
+Payment fraud includes schemes that involve credit or debit
+cards, online payments, and QR codes, and is one of the
+main categories. People use fraudulent payment methods to
+steal money and access personal information through credit
+cards, debit cards, and e-payment systems. Payment fraud
+operates in different ways and disrupts the lives of private
+citizens, their work activities, and bank partners. Several
+articles related to this type of fraud are observed that are listed
+in Table 2.
+Article [109] has considered the use of supervised
+and unsupervised learning systems for fraud detection in
+eCommerce payment systems with AI central to data control,
+customers’ identiﬁcation, and adaptation to new threats.
+Therefore, in this research, an effort is made toﬁnd out how
+accurately predictive AI is advancing the state of eCommerce
+payments in cybersecurity. The study introduced a prototype
+application, AML2ink, which visualizes complexﬁnancial
+transaction patterns to identify suspicious activities such as
+high transaction volumes, U-turn transactions, transfers to
+high-risk countries, and irregular loan repayments [111].
+This paper examined how AI and Big Data work together
+to strengthen biometric authentication processes to protect
+digital payment security. The model united machine learning
+algorithms and advanced analytics to deliver real-time
+protection against fraud and transaction security, as well
+as user identity veriﬁcation [24]. This paper introduced
+a reliable proﬁling system to detect fraudulent payment
+behavior in online transactions. The implementation method
+of the credible individual behavior proﬁling framework spans
+two crucial phases [94].
+a: CRYPTOCURRENCY
+Frauds and crimes committed against digital cryptocurren-
+cies, including Bitcoin, Ethereum, etc. make up cryptocur-
+rency fraud. People lose money because cybercriminals
+take advantage of the distributed and private characteristics
+of digital currencies. Here in Table 3, we mention those
+types of papers where we have found cryptocurrency-related
+information:
+The research presents an extensive evaluation of the data
+mining methods employed for the analysis ofﬁnancial fraud
+from 2009 through 2019. A classiﬁcation structure groups
+ﬁnancial fraud incidents into credit card fraud, insurance
+fraud,ﬁnancial statement fraud, and cryptocurrency fraud
+while examining performance metrics of 34 data mining
+techniques. Utility-based methods such as Support V ector
+Machines (SVM), Random Forest (RF), and Neural Networks
+dominate theﬁeld of fraud detection, yet SVM maintains its
+position as the top selection. This research review provides an
+accessible resource platform for researchers and practitioners
+through its compilation of current techniques and associated
+strengths and drawbacks [28]. The paper shows how fraud
+has become more common in cryptocurrency deals while
+stressing the need to prevent these types of scams [44].
+b: MOBILE PAYMENT
+People who commit mobile payment fraud use mobile wal-
+lets, QR codes, and contactless payment methods to illegally
+take money from users. Mobile payments face increasing
+security threats as many users adopt this convenient payment
+method.
+c: CREDIT / DEBIT CARD
+Credit/Debit Card Fraud exists when fraudsters improperly
+use another person’s credit or debit card details to make
+purchases or steal funds from their account. When people
+or organizations perpetrate this fraud, it creates monetary
+losses plus puts victims at risk of having their identities stolen
+and their systems compromised. In the following papers in
+Table 4, we can see the existing work based on credit/debit
+card fraud:
+The research outlines a framework to improve the detection
+of bank credit card fraud through artiﬁcial intelligence and
+combines it with data mining and geolocation analysis [110].
+This paper investigates how machine learning technology
+canﬁnd credit card fraud and assesses its performance
+and difﬁculties [27]. The research analyzes how credit
+card fraud allows criminals to cover up money laundering.
+The large number of dailyﬁnancial transactions creates
+obstacles inﬁnding fraud [46]. The investigation explored the
+Machine Learning (ML) and Data Mining (DM) algorithm
+based approaches that detect Credit Card Fraud Detection
+(CCFD). The project highlighted the need to develop
+effective prediction algorithms that aim to detect fraudulent
+activity because fraudsters continue to try new tactics [83].
+The proposed model provided superior performance to
+both traditional Naive Bayes and Support V ector Machine
+(SVM) methodologies through higher accuracy scores and
+enhanced Area Under the ROC Curve (AUC) results. Real-
+time analysis and powerful processing of large transaction
+datasets emerged from the improved capability of the model
+to detect fraud features [93]. The research presented a
+performance comparison between a simulation Annealing
+Technique-trained Artiﬁcial Neural Network (SA-ANN) and
+a proposed Hierarchical Temporal Memory model built
+using Cortical Learning Algorithms (HTM-CLA) which
+represents a new methodology for online anomaly detection
+systems [103].
+2) IDENTITY FRAUD
+When personal information is exploited for illegal access
+or transactions, identity fraud occurs. People who commit
+identity fraud use stolen personal information to pretend to
+be you to achieveﬁnancial or criminal goals. When someone
+loses their identity through fraud they suffer immediate
+damage to their money, credit history, and public standing.
+141212 VOLUME 13, 2025
+--- PAGE 10 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 2. Comparison of Payment Fraud-related works.
+a: SYNTHETIC IDENTITY
+Fraudsters construct synthetic identities using legitimate SSN
+or taxpayer IDs together with fake personal information such
+as name and home address. Synthetic identities help criminals
+commitﬁnancial fraud and create major problems for banks,
+creditors, and law enforcement agencies.
+b: ACCOUNT TAKEOVER
+Once accounts are taken over, the attacker might carry out
+ﬁnancial theft or launch new fraud attempts while spreading
+computer threats to other users.
+3) TRANSACTION FRAUD
+Anomalies inﬁnancial transactions, such as unapproved
+withdrawals or transfers, are the main focus of transaction
+fraud. In Table 5, we mention articles related to transaction
+fraud.
+This paper aimed to investigate the application of devel-
+oping an integrated system that combines both hybrid deep
+learning models and the Random Forest algorithm to identify
+ﬁnancial fraud. From the experimental analysis, false positive
+rates are reduced to 15% and overall detection accuracy has
+improved to 20% [6]. The system provided a mechanized
+analysis approach that united machine learning protocols
+with data preprocessing functions and time-sensitive ana-
+lytics to detect fraudulent arrangements effectively and
+precisely [12]. This research evaluated how machine learning
+(ML)–powered AI systems function to detectﬁnancial
+fraud inside Internet of Things (IoT) networks. Common
+advanced Machine Learning models, including Random
+Forests, Support V ector Machines (SVMs), and Neural
+Networks, serve to evaluate extensive and complex data
+collections from IoT devices [20]. This paper suggested using
+user behavior patterns from online transactions to detect fraud
+using a new fraud detection method. The system examines
+VOLUME 13, 2025 141213
+--- PAGE 11 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 3. Comparison of Cryptocurrency-related works.
+previous purchase data from time, IP , total amounts, and
+usage patterns to create a multipoint hyper-sphere layout[91].
+a: MONEY LAUNDERING
+Money laundering hides how crooks get illegal cash by
+making it seem like the money is legal. In Table 6,
+we have shown a comparison of some work related to money
+laundering.
+The research analyzes the use of link analysis to reveal
+money laundering behavior inﬁnancial transaction data
+through visual representations [111]. The research examined
+ﬁnancial crime detection alongside fraud prevention through
+graph computing methodologies and machine learning
+frameworks that utilize graph neural networks (GNNs) [9].
+This paper evaluates how deep learning and explainable arti-
+ﬁcial intelligence work together to detect money laundering.
+The analysis shows that DL tools, including convolutional
+neural networks and autoencoders, excel atﬁnding complex
+data patterns inﬁnancial transactions [11]. This document
+offered an extensive description of Anti-Money Launder-
+ing (AML) activities in Bangladesh covering historical
+development alongside legal authorities and state partici-
+pation, as well as money laundering hazard zones. The
+paper examined the potential and success rate of Artiﬁcial
+Intelligence (AI) applications to detect money laundering
+operations and their proactive prevention abilities [74].
+b: FAKE INVOICING
+When people commit fraud, they use fake bills to make their
+illegal actions look legitimate and hide where they put their
+stolen money. People use fake invoicing methods mainly for
+TBML but also commit tax evasion, fraud, andﬁnancial
+crimes.
+4) INSURANCE AND CLAIMS FRAUD
+People commit insurance and claims fraud by lying to
+insurance companies to get money they do not qualify for.
+Users can commit fraudulent activities targeting multiple
+insurances from medical coverage to auto coverage, property
+insurance, life insurance, and disability insurance.
+The research introduced SISBAR as an automated insur-
+ance system architecture built on AI capabilities that
+141214 VOLUME 13, 2025
+--- PAGE 12 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 4. Comparison of Credit/Debit Card related works.
+VOLUME 13, 2025 141215
+--- PAGE 13 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 5. Comparison of Transaction Fraud-related works.
+141216 VOLUME 13, 2025
+--- PAGE 14 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 6. Comparison of Money Laundering related works.
+combines blockchain applications along with machine learn-
+ing capabilities to identify fraudulent insurance claims
+and track risks. The framework utilized a permissioned
+blockchain to ensure secure data sharing among partici-
+pants [8]. The system implemented device-sharing transac-
+tion and buyer-seller graph structures to identify sophisticated
+patterns that lead to the discovery of fraudulent activities[10].
+According to this study, both supervised and unsuper-
+vised learning algorithms provided different strengths for
+fraud detection, with Gradient Boosting Machines per-
+forming excellently in recognizing established patterns and
+K-Means Clustering and Isolation Forests detecting unknown
+schemes [15]. This research paper studied the application
+of GBAD methods across fraud detection literature. GBAD
+helps detect relationships between data points and spot
+patterns within linked datasets including social networks,
+banking systems, and insurance fraud cases [29]. This
+study developed an approach to detect auto insurance fraud
+through predictive models by analyzing a public car insurance
+database using the Boruta algorithm [40]. This study revealed
+multiple drawbacks of AI-based fraud detection methods
+due to integrity concerns about biased algorithms and
+VOLUME 13, 2025 141217
+--- PAGE 15 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+FIGURE 10. Performance Heatmap for Financial Fraud Detection.
+system transparency problems that result in suspension of
+public trust and discrimination against speciﬁc population
+segments [58].
+5) SECURITIES AND TRADING FRAUD
+In securities fraud, people violate legal rules inﬁnancial mar-
+kets to gain beneﬁts by sharing wrong or misleading market
+details. Malign practices in securities trading harm investor
+earnings and threaten the market’s honest operations. Several
+research articles demonstrate information on securities and
+trading fraud in Table 7.
+6) COMPARISON OF MODEL EFFECTIVENESS
+The performance ofﬁve AI models, Decision Tree, Random
+Forest, ANN, XGBoost, and GNN across three categories
+ofﬁnancial fraud, credit card fraud, IEEE-CIS fraud,
+and bitcoin fraud is summarized in a heatmap shown in
+Figure 10. Theﬁndings are derived from three popular
+datasets: the Credit Card Fraud Detection Dataset (Kaggle;
+284,807 transactions; creditcard.csv) [128], the IEEE-CIS
+Fraud Detection Dataset (Kaggle Competition; 590,000
+transactions; train_transaction.csv, train_identity.csv) [129],
+and the Elliptic Bitcoin Transaction Dataset (Kaggle; 203,769
+nodes; elliptic_txs_features.csv) [130].
+Using a gradient color scheme, the heatmap shows lower
+performance with brighter yellow shades and higher AUC/F1
+scores with darker blue shades. While GNN consistently
+performed well across all datasets, particularly in bitcoin
+fraud (0.890), ANN earned the highest score (0.961) in
+credit card fraud detection. This is probably because GNN
+can represent graph-based transaction data. The effectiveness
+of the decision tree was signiﬁcantly lower, particularly
+when applied to the Bitcoin dataset (0.650). These results
+underscore the importance of selecting model architectures
+that align with the complexity and structure of the data.
+The heatmap also shows that performance differences are
+more noticeable in datasets with intricate network archi-
+tectures, which are difﬁcult for conventional models to
+handle.
+B. AI TECHNIQUES
+The taxonomy explores the AI methods used to solve
+ﬁnancial fraud detection problems. The key to identifying
+fraudulent patterns is machine learning, which is divided
+into supervised and unsupervised learning. While recurrent
+neural networks (RNNs) and graph neural networks (GNNs)
+are used for sequential transactions and interconnected
+networks, respectively, deep learning techniques such as
+convolutional neural networks (CNNs) handle fraud detection
+in image-based or geographical data. Model-based and
+model-free techniques are part of reinforcement learning
+(RL), which adjusts to changing fraud trends. Stacking
+and ensemble approaches are examples of hybrid models
+that further improve detection capabilities by integrating
+numerous strategies for increased accuracy.
+1) MACHINE LEARNING
+Machine learning stands as the primary method ofﬁnding
+ﬁnancial fraud patterns. Today, fraud detection systems use
+machine learning to work better by learning large datasets,
+detecting unusual activities, and doing this automatically.
+A signiﬁcant number of research works have already been
+published based on machine learning models. We present
+some of them in Table 8.
+This paper examinedﬁnancial cybercrime through an
+investigation of criminal fraud tactics combined with a
+discussion on how machine learning (ML) and deep learning
+(DL) approaches protect against these offenses. The paper
+tracked the development ofﬁnancial fraud from its inception
+to the effective measurement of anomaly detection strategies
+and currentﬁeld obstacles [25]. In addition, further research
+revealed that machine learning approaches, including super-
+vised and unsupervised methods, are widely utilized for
+anomaly discovery within procurement operations. Natural
+language processing proves to be successful when used
+for examining contractual text and uncovering problems.
+AI models provided better fraud activity detection capabili-
+ties through improved accuracy that reaches 25% higher than
+traditional methods. The results of the review showed how AI
+systems are linked with blockchain-based technology to build
+a strong institutional approach to prevent procurement fraud
+while maintaining data transparency and permanence [30].
+The authors presented a distributed deep forest model built
+through the parameter server system. This system worked
+as a speciﬁc solution designed to handle extensive machine
+learning operations used in industrial applications, including
+fraud detection [101].
+a: UNSUPERVISED LEARNING
+Machine learning systems learn by studying unlabeled data,
+data without information showing which answers are correct.
+In Table 9, we compare some related works on unsupervised
+learning.
+The researchﬁndings in [17] showed that random forests,
+together with support vector machines (SVM), along with
+141218 VOLUME 13, 2025
+--- PAGE 16 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 7. Comparison of Securities and Trading fraud related works.
+VOLUME 13, 2025 141219
+--- PAGE 17 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 8. Comparison of machine learning related works.
+141220 VOLUME 13, 2025
+--- PAGE 18 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+unsupervised clustering and dimensionality reduction meth-
+ods, succeed in detecting different fraud patterns. The hybrid
+machine learning approach provided vital improvements
+to the accuracy of fraud detection along with enhanced
+operational productivity over standard fraud-detecting sys-
+tems [51].
+b: SUPERVISED LEARNING
+A machine learning approach called supervised learning
+trains the model to use data that is called labeled data. Data
+consists of input features along with their corresponding
+accurate output (label). In Table 10, we present a comparison
+of related works on supervised learning.
+The paper investigates the application of AI-enhanced
+data engineering techniques for real-time fraud detection in
+digital transactions. The system integrates machine learning
+instruments with advanced data puriﬁcation and streaming
+analysis tools to detect fraud patterns promptly with reliable
+precision [12]. The study showed that supervised learning
+models, such as Gradient Boosting Machines, could perform
+well in identifying established fraud patterns with high pre-
+cision, while unsupervised learning models such as K-Means
+Clustering and Isolation Forest could have better results in
+detecting new frauds [15]. In particular, the study showed that
+supervised learning models such as Random Forest and SVM
+obtained the best accuracy rate on the fraud detection task,
+above 90% in most cases, and performed better in separating
+fraudulent and legitimate transactions [20].
+2) HYBRID MODELS
+Fraud detection models using hybrid approaches combine
+various machine learning and deep learning techniques to
+leverage the strengths of each and improve the overall per-
+formance and precision of fraud detection systems. In hybrid
+methods, the goal is to integrate different approaches,
+such as supervised, unsupervised, or ensemble techniques,
+to enhance the ability to detect complex patterns and
+fraud in transaction data. This research paper focuses on
+integrating hybrid deep learning models with the random
+forest algorithm forﬁnancial fraud detection. The proposed
+approach harnesses the strengths of deep learning models
+in processing high-dimensional data, while utilizing the
+interpretability and decision-making capabilities of random
+forests [6]. In particular, the review showed that the COVID-
+19 pandemic had fueled a huge upsurge in fraudulent
+activities, with a globalﬁnancial loss for 2023 reaching $34
+billion. The most effective hybrid models were found and
+scored the highest accuracy at 99.38% [75].
+a: MODEL STACKING
+Stacked generalization (model stacking) is an ensemble
+learning technique that combines several models in order
+to improve prediction accuracy. Basically, you train a
+bunch of base models with the same dataset and then use
+another (meta) model called a stacker (or a stacker) to
+combine the output of your models into a single output.
+This allows us to take advantage of the strengths of
+different models and also reduce over-ﬁtting and improving
+generalization.
+b: ENSEMBLE MODEL
+Machine learning paradigm that combines several models,
+or ‘‘learners,’’ to improve the predictive performance of an
+overall ‘system’ The basic idea is that the ensemble of
+various models produces a better generalization (result) than
+any single model, this is speciﬁcally true for the complex
+problems with the assistance of data like fraud detection.
+Ensemble methods are very powerful in speciﬁcﬁelds, such
+asﬁnancial fraud, where the pattern of fraud is often tricky,
+diverse in variety, and complicated.
+3) DEEP LEARNING
+While working with large data groups, deep learningﬁnds
+simple connections using neural networks with multiple
+layers. Deep learning works well inﬁnding fancy types of
+fraud by understanding how data is linked in complicated
+ways. In Table 11, we provide a comparative analysis of
+related studies on deep learning.
+The research used deep learning methods toﬁndﬁnancial
+statement fraud, combiningﬁnancial statement ratios with
+textual analysis of Management Discussion and Analysis
+sections in annual reports using HAN [7]. The research
+demonstrated how AI-powered database management sys-
+tems modify both FinTech transaction speeds and fraud
+detection capabilities. The main goal explored how machine
+learning together with deep learning alongside natural lan-
+guage processing enhances fraud detection while improving
+transactional processes [22].
+a: CNN
+CNNs work like a deep learning system that handles grid-
+like data, especially images, and can help spotﬁnancial fraud
+when looking at patterns in data and location information.
+One research showed that hybrid deep learning networks
+and Random Forest techniques improve the effectiveness
+ofﬁnancial fraud detection. They combined deep learning
+models for handling big data with Random Forest to
+make better decisions aboutﬁnancial fraud detection and
+also created a dual-purpose model using CNN and LSTM
+networks to recognize transaction patterns across different
+time points and location types [6]. The proposed system
+mixed AI technologies such as CNNs for face andﬁngerprint
+veriﬁcation along with unsupervised learning to spot irregular
+patterns of user activity [24].
+b: GNN
+GNNs work better than regular neural networks with square
+or line data by handling connections between objects in
+graphs, which helps spot fraud in the detailed web of money
+transfers. A paper studied how GNNs and graph machine
+VOLUME 13, 2025 141221
+--- PAGE 19 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 9. Comparison of unsupervised learning related works.
+learning methods can detectﬁnancial crime and fraud
+patterns in data. Graph-based analysis efﬁciently reveals
+the connections between transactions and helps us locate
+unusual patterns, track fraudulent groups, and identify money
+laundering schemes [9]. Another research examined how
+graph computing technology and machine learning with a
+special focus on GNNs helped detectﬁnancial crimes and
+fraud. Graph-based methods showed how differentﬁnancial
+activities are connected to spot abnormal patterns and help
+stop criminalﬁnancial networks [9].
+141222 VOLUME 13, 2025
+--- PAGE 20 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 10. Comparison of supervised learning related works.
+c: RNN
+RNNs are an essential tool in three important areas -
+speech recognition, language modeling, and fraud detection,
+making it possible to understand transaction sequences
+and identify fraudulent patterns as they evolve. The paper
+studied how computer-based systems could help reduce
+fraudulent insurance claims in medical settings. The paper
+showed traditional rule-based systems weren’t strong enough
+anymore and introduced different machine learning and deep
+learning methods, such as supervised learning and deep
+learning models, that could improve results [16].
+4) REINFORCEMENT LEARNING
+Unlike supervised or unsupervised learning, RL does not
+teach the model from the data instead it must learn through
+trial and error. Therefore, the agent explores actions and
+updates its strategy based on rewards received by it in such
+environments where the system needs to learn more over time
+from new environments.
+Reinforcement learning has received interest in fraud
+detection because it is able to adapt its performance
+and continuously improve as new fraud patterns emerge.
+In environments where fraud detection systems need to
+respond in real-time to constantly changing fraudulent tactics
+and strategies, it serves its utility.
+C. FINANCIAL NETWORK COMPONENTS
+The taxonomy takes into account the organizations that
+detect fraud and emphasizes their functions within the larger
+ﬁnancial system. As the backbone ofﬁnancial systems, banks
+VOLUME 13, 2025 141223
+--- PAGE 21 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 11. Comparison of deep learning related works.
+141224 VOLUME 13, 2025
+--- PAGE 22 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+are vulnerable to a variety of fraud risks, such as identity
+and transaction fraud. Payment processors deal withﬁnancial
+data in real time; therefore, they need strong AI solutions to
+identify anomalies. The different operating frameworks of
+the cryptocurrency platforms and credit unions complicate
+efforts to detect fraud. These elements work together to create
+the framework that AI-driven systems need to function well
+in order to preventﬁnancial crime.
+1) BANKS
+The central institution in theﬁnancial network is the
+banks and they perform transactions, lending, depositing,
+and various otherﬁnancial services. In particular, they are
+especially prone to a variety of forms of fraud, such as
+identity theft, transaction fraud, and account takeover, among
+other things. Sensitiveﬁnancial data are being processed
+by both individual and corporate clients in the hands of
+banks, so they have to make sure that their systems are
+ﬁt for detecting fraudulent actions. The paper proposed
+a conceptual model to enhance detection of credit card
+fraud by banks using artiﬁcial intelligence, data mining,
+and geolocation techniques. It discussed how AI leveraged
+real-time transactional data analysis, identiﬁed patterns, and
+learned to adapt to the emergence of fraud, thereby increasing
+accuracy in fraud detection and reducing the number of
+false positives [110]. Effect of the COVID-19 pandemic
+on the banking sector: Adoption of artiﬁcial intelligence
+and machine learning technologies is examined in the
+banking sector. A SWOT analysis is conducted to assess the
+strengths, weaknesses, opportunities, and threats of AIML
+implementation in banks [76].
+2) PAYMENT PROCESSORS
+Payment processing works as a middleman between a
+merchant, their customer, andﬁnancial institutions. In real
+time, they completeﬁnancial transactions so they have to be
+part of fraud detection. Due to the volume of transactions they
+process, they need robust fraud-checking systems to catch
+fraudulent payments and protectﬁnancial information.
+3) CREDIT UNIONS
+A credit union is a member-ownedﬁnancial institution that
+provides value similar to that of a bank. Usually, they
+serve smaller communities or special groups, and offer
+more personalized services. Although they aren’t as busy
+processing transactions as large banks, credit unions can fall
+victim to credit card fraud, account takeovers, and loan fraud.
+4) CRYPTOCURRENCY PLATFORMS
+Services that handle the storage and exchange of cryptocur-
+rencies such as Bitcoin, Ethereum, and other digital cur-
+rencies include both cryptocurrency platforms (exchanges,
+wallets, and trading platforms). Since the anonymity of cryp-
+tocurrency transactions and decentralized structure, these
+platforms are highly prone to fraud like money laundering,
+phishing, and fraudulent trades amongst others. The paper
+surveyed techniques of data mining applied toﬁnancial fraud
+detection from 2009 to 2019. It identiﬁed and categorized
+ﬁnancial fraud, covering credit card fraud, cryptocurrency
+fraud, insurance, andﬁnancial statement fraud, and evaluated
+the performance of 34 data mining techniques [28].
+D. FRAUD DETECTION METRICS
+When assessing the effectiveness of AI models employed in
+fraud detection, metrics are essential. According to the tax-
+onomy, accuracy, precision, and recall are crucial indicators
+of a model’s capacity to distinguish between fraudulent and
+legitimate activity. Furthermore, a model’s false positive rate
+is a crucial metric for assessing its dependability since it
+makes sure that legitimate transactions aren’t inadvertently
+reported, which could cause disruptions and erode client
+conﬁdence. In Table 13, we mention performance detection
+metrics used in the existing study.
+1) FALSE POSITIVE RATE
+A fraud detection model’s error rate for normal transactions
+shows FPR by identifying genuine purchases as fraudulent.
+The reliability of a fraud detection system depends on FPR
+evaluation because excessive error rates disrupt customer
+service and compromise system trust. The research showed
+predictive AI improved fraud detection while lowering error
+rates and reacting faster to changing fraud techniques.
+The research highlighted how supervised and unsupervised
+models worked together with hybrid methods along with
+Apache Kafka and Spark Streaming for real-time analytics
+to reach optimal fraud detection results [109]. When false
+positive rates are high, they force legitimate customers to
+deal with frustration and can destroy their faith in the system.
+Keeping low false positive rates helps to ensure that our
+model remains reliable for users and works correctly.
+2) RECALL
+A fraud detection model identiﬁes true fraud occurrences
+through its recall measurement. High speciﬁcity evaluation
+demonstrates that the model effectively identiﬁes real fraud-
+ulent transactions which need urgent action. When a system
+ﬁnds most of the existing fraud events it helps companies stop
+ﬁnancial losses and lower their exposure to risk. This measure
+is of special importance when fraudulent activities that are
+incorrectly disregarded would cause serious problems.
+3) PRECISION
+The PPV metric examines whether our fraud detection model
+correctly identiﬁes fraudulent transactions from its total
+ﬁndings. Precision shows how well faulty purchases get
+detected from totalﬂagged transactions by preventing incor-
+rect warnings. When detection accuracy is high investigators
+receive fewer incorrect alerts to review and make fewer
+mistakes in their investigations. An effective fraud detection
+system needs to be built to achieve good accuracy without
+missing true cases.
+VOLUME 13, 2025 141225
+--- PAGE 23 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 12. Performance detection metrics used in the existing study.
+4) ACCURACY
+The accuracy score assesses how well a fraud detection
+system works by showing what percentage of transactions
+it recognizes correctly. When accuracy evaluates models
+across large datasets it shows overall precision but fails to
+detect problems that appear when fraud instances are scarce.
+It shows how well the model functions overall. In large
+datasets that heavily favor real transactions this evaluation
+technique may not deliver reliable results.
+E. LEGAL AND ETHICAL CONSIDERATIONS
+It is critical to address ethical and legal issues as AI solutions
+are used more and more inﬁnancial fraud detection. Given
+the sensitive information involved inﬁnancial transactions,
+data privacy is a major concern. To guarantee impartial and
+equitable detection systems, bias in AI algorithms needs to
+be reduced. Adherence to legal norms requires regulatory
+compliance, and accountability mechanisms must be put in
+place to hold stakeholders accountable for the results of AI
+implementations.
+1) DATA PRIVACY
+Keeping customer personal data safe is very important when
+makingﬁnancial fraud systems because they store and
+handle information like who they are and their purchases.
+Data privacy efforts must happen to protect personal info
+and meet rules like GDPR and CCPA, or customers won’t
+trust you. To keep data safe, we use encoding to hide
+information, unlink data to people, and store everything
+correctly.
+2) BIAS IN AI MODELS
+Biased or insufﬁcient data might occasionally make AI
+models used for fraud detection unfair. Historical injustices
+are frequently the source of these biases. We must employ
+representative, varied data and test the models frequently to
+ensure equity. Explainable AI contributes by encouraging
+openness and fairness for all.
+3) REGULATORY COMPLIANCE
+To work properly AI fraud detection systems must follow
+all necessary legal rules. Companies need to follow data
+privacy rules and sector rules plus separate rules for each
+location. When companies do not meet legal requirements,
+they may face monetary penalties plus damage to their
+reputation. Companies need to partner with lawyers to keep
+sound records while making sure their models provide clear
+explanations that external groups can accept.
+4) ACCOUNTABILITY
+Stakeholders must accept responsibility for AI system results
+including unexpected outcomes to make accountability work.
+Every part of this system needs clear job deﬁnitions to work
+properly.
+F. FRAUD DETECTION APPROACHES
+This section examines the methods for identifying fraudulent
+activity. While graph-based detection uses networked data
+toﬁnd fraud rings or related activity, anomaly detection
+ﬁnds departures from typical behavior. Toﬁnd links between
+fraudulent entities, social network analysis is utilized.
+Density-based methods and rule-based systems offer orga-
+nized frameworks for spotting trends that point to fraud.
+These methods serve as the cornerstone of all-inclusive
+fraud detection systems and are frequently enhanced by AI
+techniques.
+1) ANOMALY DETECTION
+Anomaly detection systemsﬁnd transaction behaviors that
+differ markedly from normal patterns. It helps identify fraud
+methods beyond those with clear historical patterns. This
+system hunts for unusual transactions that might represent
+fraudulent actions because fraud patterns remain unknown.
+Detecting anomalies helps security teamsﬁnd suspicious
+activities at the beginning and this process works well
+together with other methods for better fraud detection. The
+research presented an in-depth look atﬁnancial cybercrime
+while exploring both ML and DL technologies for recog-
+nizing and stopping criminal tactics. The research showed
+howﬁnancial fraud techniques have evolved over time along
+with how anomaly detection methods succeed and fail to
+ﬁght cyber fraud inﬁnance [25]. Also, another research
+analyzed how graph-based anomaly detection methods help
+detect fraud activities. GBAD better showed how to handle
+141226 VOLUME 13, 2025
+--- PAGE 24 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+complex links between items and spots hidden designs in
+grouped information from various domains [29].
+a: DENSITY-BASED APPROACHES
+Data density regions help density-based systems detect
+anomalies in their analysis. Fraud tracks clearly show up
+among scattered normal transactions because data points are
+far apart. These methods can locate natural groupings of
+acceptable conduct and easily identify suspicious behavior
+when used with large datasets.
+b: STATISTICAL MODELS
+Statistical modelsﬁnd unusual behaviors by mathematically
+studying data to see if results differ from standard patterns.
+These statistical tools establish certainty levels for what
+should be viewed as regular behavior. When data matches
+these limits system designers detect probable fraud. Statis-
+tical models offer basic fraud detection methods that run well
+but fail to adapt to sophisticated changing fraud schemes.
+2) RULE-BASED SYSTEM
+A rule-based system depends on set rules and limit values
+to spot fraudulent transactions. The system uses established
+rules from experts and recognizers of past fraud patterns to
+detect suspicious activity. The system marks transactions for
+review when they breach one or more established rules. The
+simple design and deployment of rule-based systems make
+them straightforward to use yet their set rules struggle to spot
+emerging fraud methods and need regular updates to help
+catch new fraud tactics. The research looked at how GNNs
+and graph machine learning helped detectﬁnancial crimes
+and fraudulent activities. Graph-based methods effectively
+recognize relationships and patterns inﬁnancial transactions,
+allowing them to identify unusual transactions and uncover
+money laundering schemes [9]. Another research analyzed
+how artiﬁcial intelligence algorithms helpﬁnancial systems
+betterﬁnd fraudulent activities. It integrated machine learn-
+ing Gradient Boosting and Random Forest systems with
+special data preparation methods to create an automated
+fraud spotting platform. The AI-powered solution worked
+better with new fraud patterns and helped businesses
+reduce both false alarms and traditional fraudulent detection
+issues [13].
+3) GRAPH-BASED DETECTION
+Using graphs helps expertsﬁnd secret links between bank
+accounts, users, and their transactions. When we understand
+how transactions connect different accounts we can spot
+organized criminal groups and coordinated attacks better.
+This method spots linked criminal activities better than
+basic detection approaches because its network analysis
+points out hard-to-ﬁnd connections inﬁnancial crimes. The
+paper presented InfDetect which is a large-scale graph-
+based system thatﬁnds e-commerce insurance fraud. The
+system found fraudulent behavior by studying multiple
+graph types including trafﬁc, connection sharing, and trading
+records [10]. The evaluation revealed that graph-based
+models combined with autoencoders and multi-channel CNN
+algorithms help detect suspicious commercial activities pre-
+cisely. The study showed that graph convolutional networks
+captured transaction relationships well while autoencoders
+detected weak export pattern differences [11].
+a: SOCIAL NETWORK ANALYSIS
+By mapping the links between network members, Social
+Network Analysis (SNA) improves graph-based fraud detec-
+tion by exposing hidden linkages that conventional trans-
+action monitoring could miss. SNA can detect complex
+schemes like money laundering and organizedﬁnancial
+crimes by examining relationships and identifying fraud
+clusters and linked fraudulent companies. SNA identiﬁes
+patterns across several entities, revealing collusive behaviors
+and unusual connections, in contrast to rule-based systems
+that concentrate on individual transactions. By taking a
+comprehensive approach,ﬁnancial institutions may better
+monitor illegal activity and reduce risks by proactively
+spotting and dismantling fraudulent networks before they do
+serious harm.
+4) BEHAVIORAL ANALYTICS
+Behavioral analytics studies what users normally do so it can
+detect changes that might mean someone is being dishonest.
+Our system records a user’s typical actions and helps us
+ﬁnd unusual events like transactions beyond the norm or
+unexpected device usage locations. The suggested model
+tracked customer spending anomalies by processing data with
+real-time analytics methods and non-linear regression stats.
+Also, the model helped customers identify their new spending
+patterns without depending fully on past records [110].
+Another biometric authentication system combined AI tech-
+nology to evaluate facial expressions andﬁngerprints with
+unsupervised algorithms that spot behavior changes [24].
+a: PATTERN RECOGNITION
+Behavioral analytics tools detect stable patterns in user
+activities as they happen over multiple days. The system
+detects normal user activities by studying their transaction
+orders and other behavior-tracking information. When nor-
+mal behavioral patterns are known the system detects unusual
+activity. By recognizing unique user actions this technique
+ﬁnds uncommon changes like sharp spending increases or
+surprising transaction locations.
+b: USER PROFILING
+The system builds complete user proﬁles by combining past
+behavior and taste information. New data keeps updating
+this proﬁle so that the system can respond better to user
+changes. The system uses user proﬁles to notice unexpected
+purchase actions that look like fraud. The method increases
+fraud detection performance by taking into account each
+user’s speciﬁc details, which helps spot suspicious actions
+better.
+VOLUME 13, 2025 141227
+--- PAGE 25 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 13. Overview of AI models and their applications in financial
+fraud detection.
+VI. INDUSTRIAL APPLICATIONS OF AI IN FINANCIAL
+FRAUD DETECTION
+The use of artiﬁcial intelligence (AI) in identifying and
+stoppingﬁnancial fraud has grown more crucial as a result of
+Industry 4.0’s quick development and the broad acceptance
+of digitalﬁnancial services. Several academic studies about
+ﬁnancial fraud in industry and industry reports emphasize
+how AI is revolutionizing actualﬁnancial systems.
+These advancements are supported by industry insights
+in addition to academic research. AI is currently a key
+component of banking companies’ fraud detection methods,
+per a 2025 Forbes Tech Council article. Machine learning
+algorithms can identify unusual transaction patterns using
+behavioral analytics, allowing for early intervention and
+customer protection [126]. In a similar vein, IBM (2024) talks
+of integrating AI into end-to-end fraud management systems,
+emphasizing features like adaptive learning, real-time risk
+scoring, and document veriﬁcation based on natural language
+processing [127].
+VII. ISO STANDARDS IN FRAUD DETECTION
+Financial institutions gain from quicker transactions, greater
+market access, and improved customer service as they
+become more integrated in the digital economy. But there
+are also signiﬁcant drawbacks to this integration, with fraud
+being a big issue. Financial security is increasingly at risk
+from sophisticated threats such as identity theft, transaction
+fraud, money laundering, and cyberattacks.
+To address these risks, international organizations have
+developed standardized frameworks like ISO standards.
+These giveﬁnancial organizations instructions for imple-
+menting efﬁcient fraud detection, guaranteeing regulatory
+compliance, fostering client trust, and minimizingﬁnancial
+losses.
+In Table 14, every standard is described together with
+its particular uses, application range with role, and special
+function in identifying and stopping fraud. Our paper
+focuses exclusively on three ISO standards: ISO 8583 for
+card-based transactions, ISO/TR 22239 forﬁnancial crime
+risk management, and ISO/IEC 27001 for information
+security.
+VIII. OPEN ISSUES AND CHALLENGES
+In this section, we outline several open issues and challenges
+associated with AI-driven fraud detection models in Financial
+Networks. These challenges are summarized as follows.
+• Evolving Fraud Patterns:With the use of cutting-
+edge technology, such as deep fakes, synthetic identities,
+and cross-platform tactics,ﬁnancial fraud schemes have
+become more complex. Continuous model retraining
+and updates are necessary, as AI algorithms trained on
+historical data oftenﬁnd it difﬁcult to adjust to these
+rapidly changing fraud tendencies.
+• Imbalanced Datasets:A small percentage ofﬁnancial
+data is made up of fraudulent transactions, which causes
+the datasets to be extremely unbalanced. AI algorithms
+are less able to identify infrequent but crucial fraudulent
+activity as a result of this imbalance, which favors non-
+fraudulent cases. It is still difﬁcult to develop methods
+for dealing with unbalanced datasets.
+• Interpretability of AI Models:Many advanced AI
+techniques, such as deep learning, operate as ‘‘models
+with limited explainability,’’ making it difﬁcult to
+explain their decision-making processes. This lack
+of interpretability creates challenges in regulatory
+compliance, auditing, and gaining stakeholder trust.
+Developing interpretable models without compromising
+accuracy is a pressing concern.
+• Balancing Fraud Detection Metrics:Many fraud
+detection systems suffer from high false positive rates,
+leading to operational inefﬁciencies and customer
+dissatisfaction, requiring better precision and recall
+balancing.
+• Regulatory Compliance and Ethical Concerns:
+Ensuring regulatory compliance and maintain user
+privacy while using AI-based fraud detection remains
+a challenge, particularly with increasing concerns about
+AI bias and accountability.
+• Limitations of Current Fraud Detection Approaches:
+The effectiveness of fraud detection approaches like
+anomaly detection, graph-based detection, and behav-
+ioral analytics is limited by evolving fraud techniques
+that can evade existing models, necessitating continuous
+updates and improvements.
+• Scalability of AI Models:Massive amounts of real-time
+ﬁnancial transactions across international networks
+must be handled by fraud detection systems. A recurring
+problem is making sure that AI models continue to be
+effective and scalable in such demanding circumstances
+without sacriﬁcing latency or accuracy.
+• Bias and Fairness:AI algorithms can unwittingly
+exhibit bias, resulting in discriminatory practices
+towards speciﬁc demographics or customer categories.
+For example, fraud detection systems may dispropor-
+tionately highlight transactions from speciﬁc locations
+or client proﬁles. Ensuring fairness and bias reduction
+in AI models is a critical challenge for equitable fraud
+detection.
+141228 VOLUME 13, 2025
+--- PAGE 26 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+TABLE 14. The table below of ISO standards that are relevant to Financial systems [113].
+• Resource Constraints in Small Institutions:Smaller
+ﬁnancial institutions, such as credit unions, often lack
+the resources and expertise to implement advanced
+AI-based fraud detection systems. This creates a gap in
+fraud prevention capabilities between large and small
+institutions, which require cost-effective and accessible
+solutions.
+IX. CONCLUSION AND FUTURE WORK
+In this study, we had the speciﬁc objective of conducting
+a detailed analysis of how AI, ML, data mining, big data,
+and blockchain complement each other in strengthening
+ﬁnancial fraud detection methods. In this regard, we went on
+a quest in the territory where mathematics and information
+dwell to look for the best strategies that can be embraced
+to curb what has become an increasing menace of fraud.
+This paper sought to demystify the connections that exist
+between AI, ML, data mining, big data, blockchain, and the
+ﬁnancial security web as global society becomes saturated
+with cutting-edge technology solutions. Our purpose was to
+identify efﬁcient strategies that could increase the robustness
+of theﬁnancial infrastructure, promote trust, and maintain
+the privacy and security of transactions in an environment
+increasingly exposed to cyber threats. Together, the results
+of this research demonstrate that AI and ML are capable of
+raising the bar onﬁnancial fraud prevention and provide a
+basis for subsequent developments that can help maintain the
+stability of theﬁnancial sphere against new types of threats.
+Future works must focus on improving Interpretability,
+integrating AI and blockchain, and employing federated
+learning to reinforce user privacy protection. Moreover,
+developing more accurate and scalable real-time fraud
+detection systems that we could not previously afford will
+become essential to combating new threats. Getting better
+at transparency and coordination between involved players,
+industry and, in effect,ﬁnancial regulation will greatly
+depend on the symbiotic relations between theﬁnancial insti-
+tutions, the regulators, and the academics to ensure that these
+alarm systems powered by AI technology keep on improving
+and continue to ensure that theﬁnancial network boasts
+of strong security. Besides, we highlight the importance of
+explainable AI in fraud detection to maintain regulatory
+compliance and conﬁdence. Complex AI decision-making
+has been successfully explained by methods like LIME
+and SHAP . LIME delivers human-readable explanations for
+each fraud prediction, but SHAP provides strong feature
+attribution both locally and globally. These technologies are
+crucial for practical implementation inﬁnancial institutions
+and greatly improve model transparency when joined with
+counterfactuals and rule-based anchor explanations. Notably,
+decentralized fraud analysis that protects privacy can be made
+possible using GNNs with Federated Learning. Combining
+RL with LLMs may make it easier to identify adaptive
+fraud strategies in both structured and unstructured data.
+Finally, QML combined with Deep Learning may enhance
+performance and scalability in complex fraud situations.
+REFERENCES
+[1]Brandeis University. Accessed: Dec. 10, 2024. [Online].
+Available: https://people.brandeis.edu/~blebaron/classes/agentﬁn/
+GaiKapadia.html
+[2] M. Martín and M. D. V aliña, ‘‘Heuristics, biases and the psychology of
+reasoning: State of the art,’’Psychology, vol. 14, no. 2, pp. 264–294, 2023.
+[3] Y . Zhang, Y . Lu, and F. Liu, ‘‘A systematic survey for differential
+privacy techniques in federated learning,’’J. Inf. Secur ., vol. 14, no. 2,
+pp. 111–135, 2023.
+[4]PwC Global Annual Review 2021. Accessed: Dec. 10, 2024. [Online].
+Available: https://www.pwc.com/gx/en/about-pwc/global-annual-review-
+2021/downloads/pwc-global-annual-review-2021.pdf
+[5] E. W. T. Ngai, Y . Hu, Y . H. Wong, Y . Chen, and X. Sun, ‘‘The application
+of data mining techniques inﬁnancial fraud detection: A classiﬁcation
+framework and an academic review of literature,’’Decis. Support Syst.,
+vol. 50, no. 3, pp. 559–569, Feb. 2011.
+VOLUME 13, 2025 141229
+--- PAGE 27 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+[6] A. K. Kalusivalingam, A. Sharma, N. Patel, and V . Singh, ‘‘Enhancing
+ﬁnancial fraud detection with hybrid deep learning and random forest
+algorithms,’’Int. J. AI ML, vol. 1, no. 3, pp. 1–10, 2020.
+[7] P . Craja, A. Kim, and S. Lessmann, ‘‘Deep learning for detecting
+ﬁnancial statement fraud,’’Decis. Support Syst., vol. 139, Dec. 2020,
+Art. no. 113421.
+[8] N. Dhieb, H. Ghazzai, H. Besbes, and Y . Massoud, ‘‘A secure AI-driven
+architecture for automated insurance systems: Fraud detection and risk
+measurement,’’IEEE Access, vol. 8, pp. 58546–58558, 2020.
+[9] E. Kurshan, H. Shen, and H. Y u, ‘‘Financial crime & fraud detection using
+graph computing: Application considerations & outlook,’’ inProc. 2nd Int.
+Conf. Transdisciplinary AI (TransAI), Sep. 2020, pp. 125–130.
+[10] C. Chen, C. Liang, J. Lin, L. Wang, Z. Liu, X. Y ang, J. Zhou, Y . Shuang,
+and Y . Qi, ‘‘InfDetect: A large scale graph-based fraud detection system
+for e-commerce insurance,’’ inProc. IEEE Int. Conf. Big Data (Big Data),
+Dec. 2019, pp. 1765–1773.
+[11] D. V . Kute, B. Pradhan, N. Shukla, and A. Alamri, ‘‘Deep learning
+and explainable artiﬁcial intelligence techniques applied for detect-
+ing money laundering—A critical review,’’IEEE Access, vol. 9,
+pp. 82300–82317, 2021.
+[12] N. Devarasetty, ‘‘AI-enhanced data engineering for real-time fraud
+detection in digital transactions,’’Revista de Inteligencia Artiﬁcial en
+Medicina, vol. 10, no. 1, pp. 1–31, 2019.
+[13] B. R. Chirra, ‘‘AI-driven fraud detection: Safeguardingﬁnancial data in
+real-time,’’Revista de Inteligencia Artiﬁcial en Medicina, vol. 11, no. 1,
+pp. 328–347, 2020.
+[14] M. Celestin and N. V anitha, ‘‘Artiﬁcial intelligence in fraud detection: Are
+traditional auditing methods outdated’’ inProc. Int. Conf. Recent Trends
+Arts, Sci., Eng. Technol., 2019, pp. 180—186.
+[15] B. P . Kasaraneni, ‘‘Advanced ai techniques for fraud detection in travel
+insurance: Models, applications, and real-world case studies,’’Distrib.
+Learn. Broad Appl. Sci. Res., vol. 5, pp. 455–513, Mar. 2019.
+[16] B. B. P . Kasaraneni, ‘‘AI-driven approaches for fraud prevention in health
+insurance: Techniques, models, and case studies,’’Afr . J. Artif. Intell.
+Sustain. Develop., vol. 1, no. 1, pp. 136–180, Mar. 2021.
+[17] S. R. Gayam, ‘‘AI-driven fraud detection in e-commerce: Advanced
+techniques for anomaly detection, transaction monitoring, and risk
+mitigation,’’Distrib. Learn. Broad Appl. Sci. Res., vol. 6, pp. 124–151,
+Nov. 2020.
+[18] S. P . Pattyam, ‘‘AI in data science forﬁnancial services: Techniques for
+fraud detection, risk management, and investment strategies,’’Distrib.
+Learn. Broad Appl. Sci. Res., vol. 5, pp. 385–416, Oct. 2019.
+[19] S. R. Gayam, ‘‘Artiﬁcial intelligence forﬁnancial fraud detection:
+Advanced techniques for anomaly detection, pattern recognition, and
+risk mitigation,’’Afr . J. Artif. Intell. Sustainable Develop., vol. 1, no. 2,
+pp. 377–412, Dec. 2021.
+[20] D. E. Bowen, ‘‘An organizational behavior/human resource management
+perspective on the roles of people in a service organization context:
+Frameworks and themes,’’Int. J. HRM Organizational Behav., vol. 8, no. 4,
+pp. 1–16, Oct. 2020.
+[21] D. Cirqueira, D. Nedbal, M. Helfert, and M. Bezbradica, ‘‘Scenario-based
+requirements elicitation for user-centric explainable AI: A case in fraud
+detection,’’ inMachine Learning and Knowledge Extraction, A. Holzinger,
+P . Kieseberg, A. M. Tjoa, and E. Weippl, Eds., Cham, Switzerland:
+Springer, 2020, pp. 321–341.
+[22] D. Narsina, J. Gummadi, S. S. M. G. N. V enkata, A. Manikyala,
+S. Kothapalli, K. Devarapu, M. Rodriguez, and R. Talla, ‘‘AI-driven
+database systems inﬁntech: Enhancing fraud detection and transaction
+efﬁciency,’’Asian Accounting Auditing Advancement, vol. 10, pp. 81–92,
+Dec. 2019.
+[23] P . Agarwal, ‘‘Redeﬁning banking andﬁnancial industry through the
+application of computational intelligence,’’ inProc. Adv. Sci. Eng. Technol.
+Int. Conf. (ASET), Mar. 2019, pp. 1–5.
+[24] G. K. Patra, ‘‘AI and big data in digital payments: A comprehensive
+model for secure biometric authentication,’’Educ. Admin., Theory Pract.,
+vol. 2024, pp. 773–781, Aug. 2024.
+[25] J. Nicholls, A. Kuppa, and N.-A. Le-Khac, ‘‘Financial cybercrime: A com-
+prehensive survey of deep learning approaches to tackle the evolvingﬁnan-
+cial crime landscape,’’IEEE Access, vol. 9, pp. 163965–163986, 2021.
+[26] A. Dosovitskiy et al., ‘‘An image is worth 16×16 words: Transformers for
+image recognition at scale,’’ inProc. Int. Conf. Learn. Represent., 2020,
+pp. 1–16.
+[27] R. Ganjeshwar, P . Roy, and D. P . Mishra, ‘‘A review: Credit card fraud
+detection using machine learning,’’IJSDR, vol. 6, no. 7, pp. 101–107,
+Jul. 2021.
+[28] K. G. Al-Hashedi and P . Magalingam, ‘‘Financial fraud detection applying
+data mining techniques: A comprehensive review from 2009 to 2019,’’
+Comput. Sci. Rev., vol. 40, May 2021, Art. no. 100402.
+[29] T. Pourhabibi, K.-L. Ong, B. H. Kam, and Y . L. Boo, ‘‘Fraud detec-
+tion: A systematic literature review of graph-based anomaly detection
+approaches,’’Decis. Support Syst., vol. 133, Jun. 2020, Art. no. 113303.
+[30] Y . T. Berru, V . F. L. Batista, P . Torres-Carrión, and M. G. Jimenez,
+‘‘Artiﬁcial intelligence techniques to detect and prevent corruption in
+procurement: A systematic literature review,’’ inProc. Int. Conf. Appl.
+Technol.Cham, Switzerland: Springer, 2019, pp. 254–268.
+[31] H. A. Javaid, ‘‘How artiﬁcial intelligence is revolutionizing fraud detection
+inﬁnancial services,’’Innov. Eng. Sci. J., vol. 4, no. 1, pp. 1–7, 2024.
+[32] R. Mohan, M. Boopathi, P . Ranjan, M. Najana, P . K. Chaudhary, and
+A. K. Chotrani, ‘‘AI in fraud detection: Evaluating the efﬁcacy of artiﬁcial
+intelligence in preventingﬁnancial misconduct,’’J. Electr . Syst., vol. 20,
+no. 3s, pp. 1332–1338, Apr. 2024.
+[33] S. Singh, ‘‘Artiﬁcial intelligence and machine learning inﬁnancial
+services: Risk management and fraud detection,’’J. Electr . Syst., vol. 20,
+no. 6s, pp. 1418–1424, Apr. 2024.
+[34] Z. Wang, Q. Shen, S. Bi, and C. Fu, ‘‘AI empowers data mining models
+forﬁnancial fraud detection and prevention systems,’’Proc. Comput. Sci.,
+vol. 243, pp. 891–899, Jan. 2024.
+[35] P . Raghuwanshi, ‘‘AI-driven identity andﬁnancial fraud detection for
+national security,’’J. Artif. Intell. Gen. Sci., vol. 7, no. 1, pp. 38–51,
+Dec. 2024.
+[36] D. Kuttiyappan and V . Rajasekar, ‘‘AI-enhanced fraud detection: Novel
+approaches and performance analysis,’’ inProc. 1st Int. Conf. Artif. Intell.,
+Commun., IoT, Data Eng. Secur ., Pune, India, Nov. 2023, pp. 23–25.
+[37] T. Awosika, R. M. Shukla, and B. Pranggono, ‘‘Transparency and privacy:
+The role of explainable AI and federated learning inﬁnancial fraud
+detection,’’IEEE Access, vol. 12, pp. 64551–64560, 2024.
+[38] A. K. Lin, ‘‘The AI revolution inﬁnancial services: Emerging methods for
+fraud detection and prevention,’’Jurnal Galaksi, vol. 1, no. 1, pp. 43–51,
+May 2024.
+[39] A. C. Ozioko, ‘‘The use of artiﬁcial intelligence in detectingﬁnan-
+cial fraud: Legal and ethical considerations,’’Multi-Disciplinary Res.
+Develop. J. Int., vol. 5, no. 1, pp. 66–85, Jan. 2024.
+[40] F. Aslam, A. I. Hunjra, Z. Ftiti, W. Louhichi, and T. Shams, ‘‘Insurance
+fraud detection: Evidence from artiﬁcial intelligence and machine
+learning,’’Res. Int. Bus. Finance, vol. 62, Dec. 2022, Art. no. 101744.
+[41] J. Sekar, ‘‘Real-time fraud prevention in digital banking a cloud and AI
+perspective,’’J. Emerg. Technol. Innov. Res., vol. 10, pp. P562–P570,
+Jan. 2023.
+[42] F. T. Johora, R. Hasan, S. F. Farabi, J. Akter, and M. A. A. Mahmud, ‘‘AI-
+powered fraud detection in banking: Safeguardingﬁnancial transactions,’’
+Amer . J. Manage. Econ. Innov., vol. 6, no. 6, pp. 8–22, Jun. 2024.
+[43] C. Y u, Y . Xu, J. Cao, Y . Zhang, Y . Jin, and M. Zhu, ‘‘Credit card fraud
+detection using advanced transformer model,’’ inProc. IEEE Int. Conf.
+Metaverse Comput., Netw., Appl. (MetaCom), Aug. 2024, pp. 343–350.
+[44] O. Patel, ‘‘AI-driven fraud detection in cryptocurrency transactions,’’Int.
+J. Adv. Res. Eng. Technol., vol. 13, no. 2, pp. 80–99, Feb. 2022.
+[45] S. Putha, ‘‘AI-powered fraud detection in retail transactions: Techniques,
+implementation, and performance evaluation,’’J. Mach. Learn. Healthcare
+Decision Support, vol. 2, no. 1, pp. 92–132, 2022.
+[46] V . Shende, S. Nandgave, and M. Bhonsle, ‘‘Credit card fraud detection
+using AI,’’Grenze Int. J. Eng. Technol., vol. 8, no. 2, pp. 1–4, 2022.
+[47] H. J. Ritika et al., ‘‘Fraud detection and management for telecommuni-
+cation systems using artiﬁcial intelligence (AI),’’ inProc. 3rd Int. Conf.
+Smart Electron. Commun. (ICOSEC), Oct. 2022, pp. 1016–1022.
+[48] N. Al-Naseri, ‘‘The growing importance of AI in fraud detection,’’J. Artif.
+Intell. Res. Appl., vol. 2, no. 1, pp. 464–488, 2022.
+[49] M. Z. Islam, S. K. Shil, and M. R. Buiya, ‘‘AI-driven fraud detection in
+the usﬁnancial sector: Enhancing security and trust,’’Int. J. Mach. Learn.
+Res. Cybersecurity Artif. Intell., vol. 14, no. 1, pp. 775–797, 2023.
+[50] A. Gautam, ‘‘The evaluating—The impact of artiﬁcial intelligence on risk
+management and fraud detection in the banking sector,’’ inProc. Int. Conf.
+Neural Inf. Process. Syst., 2019, pp. 1–16.
+[51] S. S. Kuna, ‘‘AI-enhanced fraud detection systems in digital banking:
+Developing hybrid machine learning models for real-time anomaly
+detection and customer behavior analysis,’’J. Artif. Intell. Res. Appl.,
+vol. 3, no. 2, pp. 1086–1130, 2023.
+141230 VOLUME 13, 2025
+--- PAGE 28 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+[52] E. Wong, ‘‘Artiﬁcial intelligence inﬁnancial services: Risk management
+and fraud detection,’’Innov. Comput. Sci. J., vol. 9, no. 1, pp. 1–9, 2023.
+[53] G. Sabbani, ‘‘AI in credit card fraud detection: Innovations and future
+directions,’’North Amer . J. Eng. Res., vol. 4, no. 1, pp. 1–4, 2023.
+[54] N. A. Faisal, J. Nahar, N. Sultana, and A. A. Mintoo, ‘‘Fraud detection in
+banking leveraging ai to identify and prevent fraudulent activities in real-
+time,’’Non Hum. J., vol. 1, no. 1, pp. 181–197, Oct. 2024.
+[55] P . Kamuangu, ‘‘A review onﬁnancial fraud detection using AI and machine
+learning,’’J. Econ., Finance Accounting Stud., vol. 6, no. 1, pp. 67–77,
+Feb. 2024.
+[56] I. Y uhertiana and A. H. Amin, ‘‘Artiﬁcial intelligence driven approaches
+forﬁnancial fraud detection: A systematic literature review,’’KnE Social
+Sci., vol. 2024, pp. 448–468, Jul. 2024.
+[57] D. Kuizinien ˙e, T. Krilavic ius, R. Damaševic ius, and R. Maskeli ¯unas,
+‘‘Systematic review ofﬁnancial distress identiﬁcation using artiﬁcial
+intelligence methods,’’Appl. Artif. Intell., vol. 36, no. 1, Dec. 2022,
+Art. no. 2138124.
+[58] P . Adhikari, P . Hamal, and F. B. Jnr, ‘‘Artiﬁcial intelligence in fraud
+detection: Revolutionizingﬁnancial security,’’Int. J. Sci. Res. Arch.,
+vol. 13, no. 1, pp. 1457–1472, Sep. 2024.
+[59] O. Olowu, A. O. Adeleye, A. O. Omokanye, A. M. Ajayi, A. O. Adepoju,
+O. M. Omole, and E. C. Chianumba, ‘‘AI-driven fraud detection in
+banking: A systematic review of data science approaches to enhancing
+cybersecurity,’’GSC Adv. Res. Rev., vol. 21, no. 2, pp. 227–237, Nov. 2024.
+[60] M. Nweze, E. K. Avickson, and G. Ekechukwu, ‘‘The role of AI
+and machine learning in fraud detection: Enhancing risk management
+in corporateﬁnance,’’Int. J. Res. Publication Rev., vol. 5, no. 10,
+pp. 2812–2830, Oct. 2024.
+[61] M. Paramesha, N. Rane, and J. Rane, ‘‘Artiﬁcial intelligence, machine
+learning, deep learning, and blockchain inﬁnancial and banking services:
+A comprehensive review,’’SSRN Electron. J., vol. 1, no. 2, pp. 51–67,
+2024.
+[62] E. Indriasari, H. Prabowo, F. L. Gaol, and B. Purwandari, ‘‘Intelligent
+digital banking technology and architecture: A systematic literature
+review,’’Int. J. Interact. Mobile Technol., vol. 16, no. 19, pp. 98–117,
+Oct. 2022.
+[63] O. H. Fares, I. Butt, and S. H. M. Lee, ‘‘Utilization of artiﬁcial intelligence
+in the banking sector: A systematic literature review,’’J. Financial Services
+Marketing, vol. 28, no. 4, pp. 835–852, Dec. 2023.
+[64] H. Sadok, F. Sakka, and M. E. H. El Maknouzi, ‘‘Artiﬁcial intelligence
+and bank credit analysis: A review,’’Cogent Econ. Finance, vol. 10, no. 1,
+Dec. 2022, Art. no. 2023262.
+[65] P . Zanke, ‘‘AI-driven fraud detection systems: A comparative study across
+banking, insurance, and healthcare,’’Adv. Deep Learn. Techn., vol. 3, no. 2,
+pp. 1–22, 2023.
+[66] S. Poudel and U. R. Dhungana, ‘‘Artiﬁcial intelligence for energy fraud
+detection: A review,’’Int. J. Appl., vol. 11, no. 2, p. 116, 2022.
+[67] E. Stracqualursi, A. Rosato, G. Di Lorenzo, M. Panella, and R. Araneo,
+‘‘Systematic review of energy theft practices and autonomous detection
+through artiﬁcial intelligence methods,’’Renew. Sustain. Energy Rev.,
+vol. 184, Sep. 2023, Art. no. 113544.
+[68] S. Kalyani and N. Gupta, ‘‘Is artiﬁcial intelligence and machine learning
+changing the ways of banking: A systematic literature review and meta
+analysis,’’Discover Artif. Intell., vol. 3, no. 1, p. 41, Dec. 2023.
+[69] R. Jáuregui-V elarde, L. Andrade-Arenas, P . Molina-V elarde, and
+C. Y actayo-Arias, ‘‘Financial revolution: A systemic analysis of artiﬁcial
+intelligence and machine learning in the banking sector,’’Int. J. Electr .
+Comput. Eng. (IJECE), vol. 14, no. 1, p. 1079, Feb. 2024.
+[70] R. Nai, E. Sulis, and R. Meo, ‘‘Public procurement fraud detection and
+artiﬁcial intelligence techniques: A literature review,’’ inProc. 23rd Int.
+Conf. Knowl. Eng. Knowl. Manage., 2022, pp. 1–13.
+[71] O. O. Oguntibeju, M. Adonis, and J. Alade, ‘‘Systematic review of real-
+time analytics and artiﬁcial intelligence frameworks forﬁnancial fraud
+detection,’’Int. J. Adv. Res. Comput. Commun. Eng., vol. 13, no. 9, pp. 1–4,
+Sep. 2024.
+[72] A. Ali, S. A. Razak, S. H. Othman, T. A. E. Eisa, A. Al-Dhaqm, M. Nasser,
+T. Elhassan, H. Elshaﬁe, and A. Saif, ‘‘Financial fraud detection based
+on machine learning: A systematic literature review,’’Appl. Sci., vol. 12,
+no. 19, p. 9637, Sep. 2022.
+[73] M. R. Faraji, F. Shikder, M. H. Hasan, M. M. Islam, and U. K.
+Akter, ‘‘Examining the role of artiﬁcial intelligence in cyber security
+(CS): A systematic review for preventing prospective solutions in
+ﬁnancial transactions,’’Int. J. Religion, vol. 5, no. 10, pp. 4766–4782,
+Jul. 2024.
+[74] M. N. U. Milon, ‘‘Gravitating towards artiﬁcial intelligence on anti-money
+laundering a PRISMA based systematic review,’’Int. J. Religion, vol. 5,
+no. 7, pp. 303–315, May 2024.
+[75] Y . Y anto, L. Lisah, and R. Tandra, ‘‘The best machine learning model for
+fraud detection in banking sector: A systematic literature review,’’eCo-
+Buss, vol. 7, no. 2, pp. 1361–1384, Dec. 2024.
+[76] C. Antal-V aida, ‘‘A review of artiﬁcial intelligence and machine learning
+adoption in banks, during the COVID-19 outbreak,’’ inProc. Int. Conf.
+Bus. Excellence, vol. 16, 2022, pp. 1316–1328.
+[77] M. S. Iqbal, A. Abd-Alrazaq, and M. Househ, ‘‘Artiﬁcial intelligence
+solutions to detect fraud in healthcare settings: A scoping review,’’ in
+Studies in Health Technology and Informatics, 2022.
+[78] A. Cherif, A. Badhib, H. Ammar, S. Alshehri, M. Kalkatawi, and A. Imine,
+‘‘Credit card fraud detection in the era of disruptive technologies: A
+systematic review,’’J. King Saud Univ.-Comput. Inf. Sci., vol. 35, no. 1,
+pp. 145–174, Jan. 2023.
+[79] E. R. Ndukwe and B. Baridam, ‘‘A graphical and qualitative review of
+literature on AI-based cyber-threat intelligence (CTI) in banking sector,’’
+Eur . J. Eng. Technol. Res., vol. 8, no. 5, pp. 59–69, Oct. 2023.
+[80] S. Gaffaroglu and S. Alp, ‘‘Detecting frauds inﬁnancial statements:
+A comprehensive literature review between 2019 and 2023 (June),’’
+PressAcademia Proc., vol. 18, no. 1, pp. 47–51, 2024.
+[81] V . Kanaparthi, ‘‘Transformational application of artiﬁcial intelligence
+and machine learning inﬁnancial technologies andﬁnancial services: A
+bibliometric review,’’ 2024,arXiv:2401.15710.
+[82] E. A. L. Marazqah Btoush, X. Zhou, R. Gururajan, K. C. Chan, R. Genrich,
+and P . Sankaran, ‘‘A systematic review of literature on credit card cyber
+fraud detection using machine and deep learning,’’PeerJ Comput. Sci.,
+vol. 9, p. e1278, Apr. 2023.
+[83] D. Rai, ‘‘Credit card fraud detection using machine learning and data
+mining techniques—A literature survey,’’Int. J. Appl. Eng. Manage. Lett.,
+vol. 23, pp. 16–35, Jul. 2023.
+[84] F. Baratzadeh and S. M. H. Hasheminejad, ‘‘Customer behavior analysis
+to improve detection of fraudulent transactions using deep learning,’’J. AI
+Data Mining, vol. 10, no. 1, pp. 87–101, 2022.
+[85] B. Narsimha, C. V . Raghavendran, P . Rajyalakshmi, G. K. Reddy,
+M. Bhargavi, and P . Naresh, ‘‘Cyber defense in the age of artiﬁcial intelli-
+gence and machine learning forﬁnancial fraud detection application,’’Int.
+J. Electr . Electron. Res., vol. 10, no. 2, pp. 87–92, Jun. 2022.
+[86] J. Li, ‘‘E-commerce fraud detection model by computer artiﬁcial
+intelligence data mining,’’Comput. Intell. Neurosci., vol. 2022, pp. 1–9,
+May 2022.
+[87] P . Gupta, ‘‘Leveraging machine learning and artiﬁcial intelligence for fraud
+prevention,’’Int. J. Comput. Sci. Eng., vol. 10, no. 5, pp. 47–52, May 2023.
+[88] A. Kotagiri, ‘‘Mastering fraudulent schemes: A uniﬁed framework for ai-
+driven us banking fraud detection and prevention,’’Int. Trans. Artif. Intell.,
+vol. 7, no. 7, pp. 1–19, 2023.
+[89] V . Tamraparani, ‘‘Leveraging AI for fraud detection in identity and access
+management: A focus on large-scale customer data,’’J. Comput. Anal.
+Appl., vol. 31, no. 4, pp. 1–9, 2023.
+[90] P . Khare and S. Srivastava, ‘‘AI-powered fraud prevention: A comprehen-
+sive analysis of machine learning applications in online transactions,’’J.
+Emerg. Technol. Innov. Res., vol. 10, no. 9, pp. f518–f525, 2023.
+[91] L. Chen, Z. Zhang, Q. Liu, L. Y ang, Y . Meng, and P . Wang, ‘‘A method for
+online transaction fraud detection based on individual behavior,’’ inProc.
+ACM Turing Celebration Conf., May 2019, pp. 1–8.
+[92] Y . Meng, Z. Zhang, W. Liu, L. Chen, Q. Liu, L. Y ang, and P . Wang, ‘‘A
+novel method based on entity relationship for online transaction fraud
+detection,’’ inProc. ACM Turing Celebration Conf., May 2019, pp. 1–10.
+[93] X. Kewei, B. Peng, Y . Jiang, and T. Lu, ‘‘A hybrid deep learning model
+for online fraud detection,’’ inProc. IEEE Int. Conf. Consum. Electron.
+Comput. Eng. (ICCECE), Jan. 2021, pp. 431–434.
+[94] J. Cui, C. Y an, and C. Wang, ‘‘A credible individual behavior proﬁling
+method for online payment fraud detection,’’ inProc. 4th Int. Conf. Data
+Storage Data Eng., New Y ork, NY , USA, Feb. 2021, pp. 22–30.
+[95] O. Adijat Bello and K. Olufemi, ‘‘Artiﬁcial intelligence in fraud preven-
+tion: Exploring techniques and applications challenges and opportunities,’’
+Comput. Sci. IT Res. J., vol. 5, no. 6, pp. 1505–1520, Jun. 2024.
+[96] K. Kalluri, ‘‘AI-driven risk assessment model forﬁnancial fraud detection:
+A data science perspective,’’Int. J. Sci. Res. Manage., vol. 12, no. 12,
+pp. 1764–1774, Dec. 2024.
+[97] A. K. M. Emran and M. T. H. Rubel, ‘‘Big data analytics and AI-
+driven solutions forﬁnancial fraud detection: Techniques, applications,
+and challenges,’’Innovatech Eng. J., vol. 1, no. 1, pp. 269–285, Nov. 2024.
+VOLUME 13, 2025 141231
+--- PAGE 29 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+[98] A. F. A. Mohammed and H. M. A. A. Rahman, ‘‘The role of artiﬁcial
+intelligence (AI) on the fraud detection in the private sector in Saudi
+Arabia,’’J. Arts, Literature, Humanities Social Sci., vol. 100, pp. 472–506,
+Jan. 2024.
+[99] T. A. Iqbal, E. Ahmed, A. Rahman, and M. R. H. Ontor, ‘‘Enhancing
+fraud detection and anomaly detection in retail banking using generative
+AI and machine learning models,’’Amer . J. Eng. Technol., vol. 6, no. 11,
+pp. 78–91, Nov. 2024.
+[100] A. Al-Fatlawi, A. A. T. Al-Khazaali, and S. H. Hasan, ‘‘AI- based model
+for fraud detection in bank systems,’’Fusion, Pract. Appl., vol. 14, no. 1,
+pp. 1–9, 2024.
+[101] Y .-L. Zhang, J. Zhou, W. Zheng, J. Feng, L. Li, Z. Liu, M. Li, Z. Zhang,
+C. Chen, X. Li, Y . Qi, and Z.-H. Zhou, ‘‘Distributed deep forest and its
+application to automatic detection of cash-out fraud,’’ACM Trans. Intell.
+Syst. Technol., vol. 10, no. 5, pp. 1–19, Sep. 2019.
+[102] I. Sadgali, N. Sael, and F. Benabbou, ‘‘Performance of machine learning
+techniques in the detection ofﬁnancial frauds,’’Proc. Comput. Sci.,
+vol. 148, pp. 45–54, Jan. 2019.
+[103] E. N. Osegi and E. F. Jumbo, ‘‘Comparative analysis of credit card
+fraud detection in simulated annealing trained artiﬁcial neural network
+and hierarchical temporal memory,’’Mach. Learn. with Appl., vol. 6,
+Dec. 2021, Art. no. 100080.
+[104] A. Izotova and A. V aliullin, ‘‘Comparison of Poisson process and machine
+learning algorithms approach for credit card fraud detection,’’Proc.
+Comput. Sci., vol. 186, pp. 721–726, Jan. 2021.
+[105] R. B. Asha and K. R. S. Kumar, ‘‘Credit card fraud detection using
+artiﬁcial neural network,’’Global Transitions Proc., vol. 2, no. 1,
+pp. 35–41, Jun. 2021.
+[106] S. Bagga, A. Goyal, N. Gupta, and A. Goyal, ‘‘Credit card fraud detection
+using pipeling and ensemble learning,’’Proc. Comput. Sci., vol. 173,
+pp. 104–112, Jan. 2020.
+[107] K. Chen, A. Y adav, A. Khan, and K. Zhu, ‘‘Credit fraud detection based
+on hybrid credit scoring model,’’Proc. Comput. Sci., vol. 167, pp. 2–8,
+Jan. 2020.
+[108] M. J. Page et al., ‘‘The PRISMA 2020 statement: An updated guideline
+for reporting systematic reviews,’’Systematic Rev., vol. 10, no. 1, pp. 1–9,
+Dec. 2021.
+[109] R. Khurana, G. Christopher, and E. Charles, ‘‘Fraud detection in
+ecommerce payment systems: The role of predictive AI in real-time
+transaction security and risk management,’’Int. J. Appl. Mach. Learn.
+Comput. Intell., vol. 10, no. 6, pp. 1–32, 2020.
+[110] B. K. Nkomo and T. Breetzke, ‘‘A conceptual model for the use
+of artiﬁcial intelligence for credit card fraud detection in banks,’’
+inProc. Conf. Inf. Commun. Technol. Soc. (ICTAS), Mar. 2020,
+pp. 1–6.
+[111] K. Singh and P . Best, ‘‘Anti-money laundering: Using data visualization
+to identify suspicious activity,’’Int. J. Accounting Inf. Syst., vol. 34,
+Sep. 2019, Art. no. 100418.
+[112] J. M. Karpoff, ‘‘The future ofﬁnancial fraud,’’J. Corporate Finance,
+vol. 66, Feb. 2021, Art. no. 101694.
+[113]Standard. Accessed: Jun. 2, 2025. [Online]. Available: https://
+www.iso.org/standards.html
+[114] I. Y . Hafez, A. Y . Hafez, A. Saleh, A. A. A. El-Mageed, and
+A. A. Abohany, ‘‘A systematic review of AI-enhanced techniques in
+credit card fraud detection,’’J. Big Data, vol. 12, no. 1, p. 6,
+Jan. 2025.
+[115] E. Oztemel and M. Isik, ‘‘A systematic review of intelligent systems and
+analytic applications in credit card fraud detection,’’Appl. Sci., vol. 15,
+no. 3, p. 1356, Jan. 2025.
+[116]Fraud Costs The Global Economy Over US$5 trillion.
+Accessed: May 31, 2025. [Online]. Available: https://www.crowe.
+com/global/news/fraud-costs-the-global-economy-over-us%245-trillion
+[117] H. Nie and S. Lu, ‘‘FedCRMW: Federated model ownership veriﬁcation
+with compression-resistant model watermarking,’’Expert Syst. Appl.,
+vol. 249, Sep. 2024, Art. no. 123776.
+[118] H. Nie, S. Lu, J. Wu, and J. Zhu, ‘‘Deep model intellectual property
+protection with compression-resistant model watermarking,’’IEEE Trans.
+Artif. Intell., vol. 5, no. 7, pp. 3362–3373, Jul. 2024.
+[119] H. Nie and S. Lu, ‘‘PersistV erify: Federated model ownership veriﬁcation
+with spatial attention and boundary sampling,’’Knowl.-Based Syst.,
+vol. 293, Jun. 2024, Art. no. 111675.
+[120] H. Nie and S. Lu, ‘‘Securing IP in edge AI: Neural network watermarking
+for multimodal models,’’Int. J. Speech Technol., vol. 54, no. 21,
+pp. 10455–10472, Nov. 2024.
+[121] H. Nie, S. Lu, M. Wang, J. Xiao, Z. Lu, and Z. Yi, ‘‘V erichroma:
+Ownership veriﬁcation for federated models via RGBﬁlters,’’ inProc. Eur .
+Conf. Parallel Process.Cham, Switzerland: Springer, 2024, pp. 332–345.
+[122] X. Y uan and H. Nie, ‘‘Beyond protection: Unveiling neural network copy-
+right trading,’’Knowl.-Based Syst., vol. 320, Jun. 2025, Art. no. 113617.
+[123] V . Chang, L. M. T. Doan, A. Di Stefano, Z. Sun, and G. Fortino,
+‘‘Digital payment fraud detection methods in digital ages and industry
+4.0,’’Comput. Electr . Eng., vol. 100, May 2022, Art. no. 107734.
+[124] W. Hilal, S. A. Gadsden, and J. Y awney, ‘‘Financial fraud: A review of
+anomaly detection techniques and recent advances,’’Expert Syst. Appl.,
+vol. 193, May 2022, Art. no. 116429.
+[125] A. Sina, ‘‘Open AI and its impact on fraud detection inﬁnancial industry,’’
+J. Knowl. Learn. Sci. Technol., vol. 2, no. 3, pp. 263–281, Sep. 2024.
+[126] Accessed: Jun. 2, 2025. [Online]. Available: https://www.forbes.com/
+councils/forbestechcouncil/2025/04/30/ai-applications-in-fraud-
+detection-in-the-banking-industry/
+[127]IBM. Accessed: Jun. 2, 2025. [Online]. Available: https://www.ibm.com/
+think/topics/ai-fraud-detection-in-banking
+[128]Kaggle. Accessed: Jun. 2, 2025. [Online]. Available: https://www.kaggle.
+com/datasets/mlg-ulb/creditcardfraud
+[129]Kaggle. Accessed: Jun. 2, 2025. [Online]. Available: https://www.kaggle.
+com/competitions/ieee-fraud-detection
+[130]Kaggle. Accessed: Jun. 2, 2025. [Online]. Available: https://www.kaggle.
+com/datasets/ellipticco/elliptic-data-set
+[131] C. Oko-Odion, ‘‘AI-driven risk assessment models forﬁnancial markets:
+Enhancing predictive accuracy and fraud detection,’’Int. J. Comput. Appl.
+Technol. Res., vol. 14, no. 4, pp. 80–96, 2025.
+[132] D. V allarino, ‘‘AI-powered fraud detection inﬁnancial services: GNN,
+compliance challenges, and risk mitigation,’’Compliance Challenges, Risk
+Mitigation, vol. 2025, pp. 1–34, Mar. 2025.
+[133] A. Kumar V eldurthi, ‘‘The role of AI and machine learning in fraud
+detection forﬁnancial services,’’J. Comput. Sci. Technol. Stud., vol. 7,
+no. 4, pp. 757–771, May 2025.
+[134] M. S. Islam and N. Rahman, ‘‘AI-driven fraud detections inﬁnancial
+institutions: A comprehensive study,’’J. Comput. Sci. Technol. Stud., vol. 7,
+no. 1, pp. 100–112, Jan. 2025.
+[135] S. K. Aljunaid, S. J. Almheiri, H. Dawood, and M. A. Khan, ‘‘Secure
+and transparent banking: Explainable AI-driven federated learning model
+forﬁnancial fraud detection,’’J. Risk Financial Manage., vol. 18, no. 4,
+p. 179, Mar. 2025.
+[136] L. L. Scientiﬁc, ‘‘AI-driven fraud detection and security solutions:
+Enhancing accuracy inﬁnancial systems,’’J. Theor . Appl. Inf. Technol.,
+vol. 103, no. 8, pp. 1–9, 2025.
+[137] S. Kandhikonda, ‘‘AI-enhanced fraud detection inﬁnancial services:
+A technical deep dive,’’Int. J. Sci. Technol., vol. 16, no. 1, pp. 1–23,
+Mar. 2025.
+[138] R. Kumar and S. Kiran, ‘‘AI-driven frameworks for unsupervised fraud
+detection in banking cybersecurity,’’Int. J. Sci. Eng. Appl., vol. 14, no. 3,
+pp. 1–5, 2025.
+[139] D. Pramudito, J. Na’am, and F. Ernawan, ‘‘Exploring blockchain and
+AI in digital banking: A literature review on transactions enhancement,
+fraud detection, andﬁnancial inclusion,’’Sistemasi, vol. 14, no. 3, p. 1448,
+May 2025.
+[140] K. Challa, ‘‘AI driven fraud detection in digital payments using big data
+and machine learning,’’Amer . J. Anal. Artif. Intell., vol. 3, no. 1, pp. 1–14,
+2025.
+[141] D. A. Oduro, J. N. Okolo, A. D. Bello, A. T. Ajibade, A. M. Fatomi,
+T. S. Oyekola, and S. F. Owoo-Adebayo, ‘‘AI-powered fraud detection in
+digital banking: Enhancing security through machine learning,’’Int. J. Sci.
+Res. Arch., vol. 14, no. 3, pp. 1412–1420, Mar. 2025.
+[142] K. Oyelade, ‘‘AI-driven fraud detection inﬁntech: Enhancing security and
+customer trust,’’ ResearchGate, Tech. Rep., Feb. 2025.
+[143] H. O. Bello, ‘‘Developing predictiveﬁnancial fraud models using AI-
+driven analytics within cybercrime-resilient security ecosystems,’’ IJRPR,
+ResearchGate, Georgia, USA, Tech. Rep., 2025.
+[144] A. Soyele, ‘‘Cross platform anomaly detection using hybrid ai models
+for multi-layeredﬁnancial fraud in decentralized systems,’’ IRJMETS,
+ResearchGate, Illinois Univ., Illinois, USA, Tech. Rep., 2025.
+[145] H. Thakkar, S. Datta, P . Bhadra, H. Barot, and J. Jadav, ‘‘Artiﬁcial
+intelligence and machine learning in fraud detection: A comprehensive
+bibliometric mapping of research trends and directions,’’Ann. Library Inf.
+Stud., vol. 72, no. 2, pp. 138–150, 2025.
+[146] S. Iseal, O. Joseph, and S. Joseph, ‘‘AI inﬁnancial services: Using
+big data for risk assessment and fraud detection,’’ ResearchGate,
+Tech. Rep., Jan. 2025.
+141232 VOLUME 13, 2025
+--- PAGE 30 ---
+N. J. Sarna et al.: AI Driven Fraud Detection Models in Financial Networks
+[147] K. A. W. Aslam, ‘‘AI-driven fraud detection: Strengthening cyber-
+security inﬁnance and ensuring ethical considerations,’’ Tech. Rep., 2025.
+[148] H. Dawood, ‘‘Strategic adoption of AI for fraud prevention inﬁnancial
+institutions: A systematic literature review,’’Int. J. Risk Fraud Reliab.,
+vol. 1, no. 1, p. 118, 2025.
+[149] E. Kokogho, P . E. Odio, O. Y . Ogunsola, and M. O. Nwaozomudoh, ‘‘A
+cybersecurity framework for fraud detection inﬁnancial systems using AI
+and microservices,’’Gulf J. Advance Bus. Res., vol. 3, no. 2, pp. 410–424,
+Feb. 2025.
+NUSRAT JAHAN SARNAreceived the B.Sc.
+degree in computer science and engineering from
+United International University (UIU), Dhaka,
+Bangladesh, in 2023, where she is currently
+pursuing the M.Sc. degree in computer science and
+engineering. She was a Grader with the Depart-
+ment of Computer Science and Engineering, UIU,
+for the digital system design course, from August
+2022 to January 2023. She has one international
+journal publication. Her research interests include
+software engineering, AI, machine learning, the IoT, project management,
+and networking.
+FARZANA AHMED RITHENreceived the B.Sc.
+and M.Sc. degrees in computer science and
+engineering from United International University
+(UIU), Dhaka, Bangladesh, in 2024 and 2025,
+respectively. Her research interests include soft-
+ware engineering, cloud computing, and machine
+learning. Additionally, she is also interested in
+network security and the Internet of Things (IoT).
+She has published one international journal article.
+UMME SALMA JUIreceived the B.Sc. degree
+in computer science and engineering from the
+University of Asia Paciﬁc, Dhaka, and the
+M.Sc. degree in computer science and engineer-
+ing from United International University (UIU),
+Bangladesh, in 2025. She is currently a Web
+Developer in a softwareﬁrm. Her research inter-
+ests include software engineering, the IoT, and AI.
+She has also published a conference paper on the
+challenges of implementing project management
+frameworks in small and medium-sized software enterprises.
+SAYMA BELALreceived the B.Sc. degree in
+computer science and engineering from Inde-
+pendent University, Bangladesh, and the M.Sc.
+degree in computer science and engineering from
+United International University (UIU), Dhaka,
+Bangladesh, in 2025. Her research interests
+include software engineering, the IoT, and health-
+care technologies.
+AL AMINreceived the B.Sc. degree in computer
+science and software engineering from Ameri-
+can International University-Bangladesh (AIUB),
+Dhaka, Bangladesh. He is currently pursuing the
+M.Sc. degree in computer science and engineer-
+ing with United International University (UIU),
+Dhaka. He is employed as a Software Engineer.
+His research interests include software engineer-
+ing, machine learning, the Internet of Things (IoT),
+and networking.
+TASNIM KABIR OISHEEreceived the B.Sc.
+and M.Sc. degrees in computer science and
+engineering from United International University,
+Dhaka, Bangladesh, in 2025. She is currently
+working as a Remote Software Quality Assurance
+Intern at a1qa, a software testing company based
+in Colorado, USA. Her research interests include
+blockchain, artiﬁcial intelligence, and machine
+learning.
+A. K. M. MUZAHIDUL ISLAM(Senior Member,
+IEEE) received the M.Sc. degree in computer
+science and engineering from Kharkiv National
+University of Radio Electronics (NURE), Ukraine,
+in 1999, and the D.Eng. degree in computer
+science and engineering from Nagoya Institute of
+Technology (NiTech), Japan, in 2007.
+From January 2011 to January 2017, he was a
+Senior Lecturer at Malaysia–Japan International
+Institute of Technology (MJIIT) of the Universiti
+Teknologi Malaysia (UTM), Malaysia, and an Adjunct Professor at
+the Military Institute of Science and Technology (MIST), Bangladesh.
+Thereafter, he was an Associate Professor and the Head of the Department
+of Computer Science and Engineering (CSE) at the University of Liberal
+Arts Bangladesh (ULAB), Bangladesh, until September 2018. He is currently
+a Professor with the Department of CSE, United International University
+(UIU), Bangladesh. He has published 113 international research publications
+(including one edited book, two book chapters, 38 peer-reviewed indexed
+journals, and 72 conference papers). He has secured several national and
+international research grants and supervised ten Ph.D., four M.Sc., and more
+than 25 B.Eng. students through their graduation. His research interests
+include network architecture, communication protocol, cognitive radio
+networks, wireless sensor networks, the IoT, cloud computing, healthcare,
+and smart farming. He was a member of the Sectoral Committee of BAETE,
+IEB, from September 2021 to August 2022, and an Expert on Outcome
+Based Accreditation. He has served at the IEEE Bangladesh Section, in
+2022 and 2023. He is the Initiator and the General Chair of the International
+Conference on Bangabandhu and Digital Bangladesh (ICBBDB 2023 and
+ICBBDB 2021) and the Lead Editor of the bookBangabandhu and
+Digital Bangladesh(Springer CCIS, 2022). He is also an Initiator and the
+TPC Chair of ICAICT international conferences, e.g., ICAICT 2016 and
+ICAICT 2020. He has also served as the TPC Chair for ETCCE 2020 and
+2021 international conferences. Earlier, he has served as the Secretariat for
+ICaTAS 2016 international conference, Malaysia, and the 7TH AUN/SEED-
+Net 2014 International Conference on EEE. He is a Chartered Engineer
+(C.Eng.) and a fellow of IEB.
+VOLUME 13, 2025 141233
